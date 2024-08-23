@@ -1,0 +1,64 @@
+// @font-face {
+//   font-family: Delicious;
+//   src: url('fonts/HelveticaNeue-Medium.otf');
+// }
+@import url('https://fonts.cdnfonts.com/css/inter-ui');
+$white_green: rgb(73, 177, 144);
+$white_green_hex:#49b190;
+$black_green: rgb(79, 155, 131);
+$white_purple: #7e47bf;
+$transparent_purple: #7f47bf6c;
+$dark-transparent-purple: #522c7e8d;
+$purple: #6f3f9f;
+
+html {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+  &:before,
+  &:after {
+    box-sizing: inherit;
+  }
+}
+ul {
+  margin-left: 0;
+  padding-left: 0;
+}
+li {
+  list-style-type: none;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: #7f47bf0a;
+  
+}
+@media (max-width: 1600px) {
+  body, #root {
+    width: 100vw;
+  }
+}
+@media (min-width: 1600px) {
+  #root {
+    
+    width: 1600px;
+  }
+}
+#root {
+  margin: 0 auto;
+  height: 7000px;
+}
+
+@keyframes load-animation {
+  
+  0% {
+    
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

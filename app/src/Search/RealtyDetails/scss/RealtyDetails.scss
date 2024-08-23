@@ -1,0 +1,392 @@
+@import '/src/index.scss';
+
+
+.Undergrounds {
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: row;
+  // justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  &>.Underground {
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 2px;
+    &>.UndergroundTime {
+      margin-left: 10px;
+      opacity: 0.5;
+    }
+    &>.UndergroundIcon {
+      height: 100%;
+
+      &>span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+}
+
+.OfferSummaryInfoLayout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+
+
+  // grid-auto-columns: 3;
+  &>.OfferSummaryInfoGroup {
+    &>.Title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+
+    &>.Item {
+      box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      // margin-top: 20px;
+      padding: 12px 0 12px 0;
+      height: 50px;
+
+      // border: 2px solid red;
+      &>.Key {
+        font-size: 16px;
+      }
+
+      &>.Value {
+        font-weight: 400;
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+
+.Description {
+  margin-top: 40px;
+  font-weight: 400;
+  font-size: 1.08rem;
+  white-space: pre-wrap;
+}
+
+.ObjectFactoids {
+  margin-top: 40px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, 200px);
+  justify-content: space-around;
+  align-items: center;
+  position: relative;
+
+  &>.ObjectFactoidsItem {
+    display: flex;
+    flex-direction: row;
+    // justify-content: center;
+    align-items: center;
+    position: relative;
+
+    // border: 2px solid red;
+    &>.Image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+
+    }
+
+    &>.NameValue {
+      height: 100%;
+      padding-left: 20px;
+
+      &>.Name {
+        font-size: 0.7rem;
+
+      }
+
+      &>.Value {
+        font-weight: 700;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+
+.Details {
+  display: flex;
+  flex-direction: row;
+  gap: 5%;
+  margin-left: 3.5%;
+  margin-right: 3.5%;
+
+  &>.MainFrame {
+    width: 60%;
+
+    // background-color: white;
+    // padding-left: 3%;
+    &>.MainNewTitle {
+      font-size: 36px;
+      line-height: 40px;
+      font-weight: 700;
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+
+    &>.AddressContainer {
+      font-size: 0.9rem;
+    }
+
+    &>.OfferGallery {
+      overflow: hidden;
+      width: 100%;
+      margin-top: 40px;
+
+      &>.MainImage {
+        width: 100%;
+        height: 520px;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 10px;
+        display: flex;
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        outline: none;
+
+        &>.loading_circle {
+          z-index: 500;
+          animation-name: load-animation;
+          animation-duration: 1s;
+          animation-iteration-count: infinite;
+          animation-timing-function: linear;
+          position: absolute;
+          $square-size: 64px;
+          width: $square-size;
+          height: $square-size;
+          top: calc(50% - $square-size / 2);
+          left: calc(50% - $square-size / 2);
+          user-select: none;
+          pointer-events: none;
+          border-radius: 50%;
+          border: 2px solid;
+          border-color: $purple transparent;
+          // border-left: 1px solid black;
+
+        }
+
+        &>img[src=""] {
+          display: none;
+
+          &:not([src=""]) {
+            display: block;
+          }
+        }
+
+        &>img:nth-child(1) {
+          position: absolute;
+          filter: blur(80px) saturate(1.3);
+          transform: scale(1.5);
+          outline: none;
+          border: none;
+          z-index: 51;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+        }
+
+        &>img:nth-child(2) {
+          outline: none;
+          border: none;
+          object-fit: contain;
+          object-position: center;
+          position: relative;
+          // content-visibility: unset;
+          z-index: 75;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+        }
+      }
+
+      &>.MiniImages {
+        position: relative;
+        height: 68px;
+        width: 100%;
+        transform: translate();
+        // width: calc(3 * 100vw);
+
+
+
+        &>.InfMiniImages {
+          z-index: 200;
+          display: flex;
+
+          flex-direction: row;
+          gap: 10px;
+          position: absolute;
+          top: 0;
+          left: 0;
+
+          &>div {
+            display: flex;
+            justify-content: center;
+            // align-items: center;
+            overflow: hidden;
+            border-radius: 4px;
+            width: 64px;
+            height: 64px;
+            filter: brightness(80%);
+
+            &>img {
+              object-fit: cover;
+              object-position: center;
+              width: 100%;
+              height: 100%;
+            }
+
+            &:hover {
+
+              filter: none;
+            }
+          }
+        }
+
+      }
+    }
+  }
+
+  &>.StickyASide {
+    width: 28%;
+    height: 100%;
+    top: 0;
+    position: sticky;
+
+    &>.ASideInfo {
+      width: 100%;
+      height: 100%;
+      // position: sticky;
+      overflow: hidden;
+      top: 0;
+      background-color: white;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+
+      &>.Write {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+
+        &>.WriteButton {
+          width: 100%;
+          height: 40px;
+          background-color: $transparent_purple;
+          color: white;
+          font-size: 1rem;
+          font-weight: 700;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: 0.3s background-color;
+
+          &:hover {
+            background-color: $dark-transparent-purple;
+          }
+        }
+      }
+
+      &>.Call {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        position: relative;
+
+        // need to show when the button was clicked
+        &>.copyedMessage {
+          pointer-events: none;
+          // user-select: none;
+          opacity: 0;
+          position: absolute;
+          font-size: 0.8rem;
+          background-color: $white_purple;
+          color: white;
+          // place to center
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          // perfect border
+          padding: 5px;
+          border-radius: 5px;
+          // animation
+          // animation-name: fade-out;
+          // animation-duration: 2s;
+          // animation-timing-function: ease-in-out;
+          // animation-fill-mode: forwards;
+          transition: 0.5s opacity;
+
+
+
+        }
+
+        &>.CallButton {
+          width: 100%;
+          height: 40px;
+          background-color: $white_purple;
+          color: white;
+          font-size: 1rem;
+          font-weight: 700;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: 0.3s background-color;
+
+          &:hover {
+            background-color: $purple;
+          }
+        }
+      }
+
+      &>.OfferFactItem {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 3px;
+
+        &>li {
+          font-size: 0.9rem;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          // margin-bottom: 10px;
+        }
+      }
+
+      &>.Price {
+        font-weight: 700;
+        font-size: 2rem;
+        width: 100%;
+      }
+    }
+  }
+}
+
+.testq {
+  transform: translateX(200px);
+  transition: 1s transform;
+}
+
+.SelectedMiniImage {
+  border: 2px solid $white_purple;
+}

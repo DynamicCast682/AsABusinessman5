@@ -1,0 +1,37 @@
+
+$rm: 20px;
+
+.ReviewsSection {
+  position: relative;
+  width: auto;
+  height: calc(2 * 225px + 10px);
+  // margin: 0 $rm 0 $rm;
+  // background-color: rebeccapurple;
+  overflow: hidden;
+}
+$selection_width: 300px;
+
+.ReviewsSection::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: $selection_width;
+  z-index: 100;
+  pointer-events: none;
+  background: linear-gradient(to left, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%)
+}
+
+.ReviewsSection::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: $selection_width;
+  z-index: 100;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%)
+  
+}

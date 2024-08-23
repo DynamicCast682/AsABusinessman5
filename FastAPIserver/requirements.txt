@@ -1,0 +1,5 @@
+pymongo
+fastapi
+httpx
+uvicorn
+psycopg2-binary

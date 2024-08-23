@@ -1,0 +1,25 @@
+
+
+.test_block {
+  width: 200px;
+  height: 50px;
+  background-color: gray;
+  border-radius: 20px;
+  animation-duration: 3s;
+  animation-name: test_animation;
+  transform: translateX(0px);
+}
+
+@keyframes test_animation {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 100vw 0;
+  }
+}
+
+.test_block:hover {
+  transition: transform 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+  transform: translateX(1px);
+}

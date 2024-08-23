@@ -1,0 +1,175 @@
+.realty_objects {
+  padding-left: 50px;
+
+  &>.pageChoose {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    &>.pageFrame {
+      padding: 10px 15px 10px 15px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 1%;
+      flex-direction: row;
+      background-color: white;
+      & >.pageButton {
+        position: relative;
+        & > a {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+        }
+      }
+    }
+
+  }
+}
+
+
+.RealtyObject {
+  height: 350px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 2px 12px #eef1f7;
+  font-size: 0.9rem;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  padding: 24px;
+  display: flex;
+  gap: 3%;
+  transition: 0.5s opacity;
+
+  &>a {
+    width: inherit;
+    height: inherit;
+    position: absolute;
+    opacity: 0;
+    left: 0;
+    top: 0;
+  }
+
+
+
+  &>.images {
+    display: flex;
+    flex-direction: column;
+    gap: 1%;
+    height: 100%;
+    width: 25%;
+
+    &>.ThreeImages {
+      width: 100%;
+      height: 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1%;
+
+      &>img {
+        width: 100%;
+        height: 100%;
+        object-position: center;
+        object-fit: cover;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+    }
+
+    &>.MainImage {
+      display: flex;
+      // justify-content: center;
+      // align-items: center;
+      width: 100%;
+      height: 60%;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+
+      &>img {
+        width: 100%;
+        height: 100%;
+        // max-width: 100%;
+        object-position: center;
+        object-fit: cover;
+      }
+    }
+  }
+
+  &>.infoBlock {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 72%;
+
+    position: relative;
+
+    &::before {
+      content: '';
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 40px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(to top, rgba(255, 255, 255, 1) 20%, rgba(255, 255, 255, 0) 100%)
+    }
+
+    &>.Description {
+      bottom: 0;
+      margin-top: 25px;
+      font-weight: 400;
+      line-height: 20px;
+      font-size: 0.83rem;
+      max-height: 300px;
+      // margin-bottom: 20px;
+
+
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+      display: -webkit-box;
+      -webkit-box-orient: vertical
+    }
+
+    &>.PriceInfo {
+      margin-top: 3px;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: #6c6c6c;
+    }
+
+    &>.MainPrice {
+      font-weight: 700;
+      line-height: 28px;
+      font-size: 1.5rem;
+      margin-top: 40px;
+    }
+
+    &>.UndergroundInfo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 5px;
+    }
+
+    &>.MainNewTitle {
+
+
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 28px;
+      color: #0468ff;
+      left: 3%;
+      top: 3%;
+    }
+  }
+
+}

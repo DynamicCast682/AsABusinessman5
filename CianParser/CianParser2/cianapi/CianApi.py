@@ -1,14 +1,7 @@
 from functools import lru_cache
-from typing import Dict
-import json
 
 import httpx
-import requests
 from requests import PreparedRequest
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from webdriver_manager.chrome import ChromeDriverManager
-from bs4 import BeautifulSoup
 
 
 class CianApi:

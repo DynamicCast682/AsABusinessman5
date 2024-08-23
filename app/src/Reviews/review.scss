@@ -1,0 +1,60 @@
+$reviews_block_width: 450px;
+
+$white_green: rgb(73, 177, 144);
+$black_green: rgb(111, 214, 181);
+
+@mixin review_block {
+  position: absolute;
+  display: block;
+  height: 225px;
+  width: $reviews_block_width;
+  border-radius: 20px;
+  border: 2px solid $white_green;
+
+}
+.reviews_block {
+  background: transparent;
+  overflow: hidden;
+  @include review_block();
+  transition: 0.2s border;
+}
+.reviews_block:hover {
+  border: 5px solid $white_green;
+}
+
+.inner_review_block {
+  @include review_block();
+  // transition: 0.0s;
+  // display: none;
+}
+.review_text {
+  margin: 20px;
+}
+.review_fullname {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  z-index: 51;
+}
+
+$white_gap: 50px;
+
+.review_hover_pannel {
+  position: absolute;
+  bottom: $white_gap;
+  width: $reviews_block_width;
+  height: 100px;
+  z-index: 20;
+  background: linear-gradient(to top, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%)
+}
+
+.review_white_hover {
+  position: absolute;
+  bottom: 0px;
+  width: 100%;
+  height: $white_gap;
+  background: rgba(255,255,255,1);
+  z-index: 50;
+}

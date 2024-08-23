@@ -24,27 +24,29 @@ from cianapi.models import Item
 # url = cian.get_url_to_pars(buy_type='buy', building_type='private')
 # print(url)
 
+
+
 class Test:
-	# @staticmethod
-	async def get(self):
-		print('yes')
-		self.s = 5
-		await asyncio.sleep(1)
-		print('yes')
-		self.s = 10
-		return 55
-	def __init__(self):
-		self.s = 2
-		self.d = asyncio.create_task(self.get())
-		print(self.s)
+  # @staticmethod
+  async def get(self):
+    print('yes')
+    self.s = 5
+    await asyncio.sleep(1)
+    print('yes')
+    self.s = 10
+    return 55
+  def __init__(self):
+    self.s = 2
+    self.d = asyncio.create_task(self.get())
+    print(self.s)
 
 
 async def main():
-	d = Test()
-	while True:
-		await asyncio.sleep(0.1)
-		print(d.s)
-	await asyncio.Event().wait()
+  d = Test()
+  while True:
+    await asyncio.sleep(0.1)
+    print(d.s)
+  await asyncio.Event().wait()
 
 asyncio.run(main())
 #

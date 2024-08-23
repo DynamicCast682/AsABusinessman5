@@ -1,0 +1,105 @@
+.FilterRoomsCount {
+  width: 100%;
+  margin-bottom: 30px;
+  & div:nth-child(1) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    & > b {
+      padding: 0;
+      left: 50%;
+    }
+  }
+  & .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    & button {
+      // width: 20px;
+      font-size: 0.9rem;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.05);
+      margin-bottom: 10px;
+    }
+
+    & .six {
+      position: relative;
+
+      &::after {
+        content: '+';
+        display: none;
+        position: absolute;
+        top: 18%;
+        right: 11%;
+        height: auto;
+        // background-color: red;
+
+      }
+    }
+  }
+}
+
+.FilterAre {
+  margin-bottom: 30px;
+  & div:nth-child(1) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    & > b {
+      padding: 0;
+      left: 50%;
+    }
+  }
+}
+
+.FilterGeo {
+  width: 100%;
+  
+  & input {
+    font-size: 0.8rem;
+  }
+}
+
+
+.FilterPriceFromTo {
+  display: flex;
+  gap: 2%;
+
+  // columns: 2;
+  & input {
+    font-size: 0.8rem;
+    display: inline-block;
+    width: 50%;
+  }
+  
+}
+
+.FilterOfferType {
+  margin-bottom: 30px;
+  & input {
+    // display: inline;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  & label {
+    display: inline;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+
+.buyrent {
+  width: 100%;
+  margin-bottom: 30px;
+
+  & label {
+    font-size: 14px;
+  }
+}

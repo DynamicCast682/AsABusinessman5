@@ -1,11 +1,14 @@
 # offer_seller_type%5B0%5D=2
 # p=2 page
+print('Parser server started')
 import asyncio
 import base64
 import datetime
 import os.path
 import pickle
-from typing import TypeAlias
+import random
+import time
+from typing import TypeAlias, Any
 
 import fastapi
 import httpx
@@ -14,11 +17,17 @@ import uvicorn
 from bs4 import BeautifulSoup, Tag
 from fastapi import FastAPI
 from pymongo.collection import Collection
+from uvicorn import Config, Server
 
 from Constants import client_marks, details_data_marks
 from cianapi.CianApi import CianApi
 
 T: TypeAlias = "Parse"
+
+DEBUG = False
+
+ISDOCKER = os.environ.get('ISDOCKER', False) == '1'
+
 
 class AsyncInit(type):
   async def __call__(cls: T, *args, **kwargs) -> T:
@@ -29,7 +38,7 @@ class AsyncInit(type):
 
 def pickle_cache(file_name_: str = None):
   def dec(func):
-    async def inner(*args, **kwargs):
+    def inner(*args, **kwargs):
       file_name = file_name_
       if file_name is None:
         file_name = f'{func.__name__}.dat'
@@ -40,10 +49,11 @@ def pickle_cache(file_name_: str = None):
 
       with open(file_name, 'wb') as file:
         print('load')
-        if asyncio.iscoroutinefunction(func):
-          res = await func(*args, **kwargs)
-        else:
-          res = func(*args, **kwargs)
+        # if asyncio.iscoroutinefunction(func):
+        #   res = await func(*args, **kwargs)
+        # else:
+        #   res = func(*args, **kwargs)
+        res = func(*args, **kwargs)
         pickle.dump(res, file)
         return res
 
@@ -66,16 +76,20 @@ class PickleCache:
     return (await self.client.get(self.test_inner_url1)).text
 
   @pickle_cache(f'test_inner_url2.dat')
-  async def test_inner_url2_cache(self: "Parse"):
-    return (await self.client.get(self.test_inner_url2)).text
+  def test_inner_url2_cache(self: "Parse"):
+    return
+    # return (await self.client.get(self.test_inner_url2)).text
+
+  @pickle_cache(f'test_recommendations.dat')
+  def test_recommendations_cache(self: "Parse"):
+    return httpx.get('https://www.cian.ru/recommendations/')
 
 
 class RealtyObj(PickleCache):
 
-  def __init__(self, client, block: BeautifulSoup | Tag):
+  def __init__(self, block: BeautifulSoup | Tag):
     ...
     self.images: list[bytes] = []
-    self.client = client
     self.block = block
     self.client_data: dict = self._fill_client_data()
     self.__link = self.block.find('a').get('href')
@@ -87,9 +101,7 @@ class RealtyObj(PickleCache):
     # asyncio.create_task(self.append_images(self.client_data["Gallery"]))
 
   def __repr__(self):
-    return f'{self.client_data} {self.link}'
-
-
+    return f'{self.client_data} {self.__link}'
 
   async def append_images(self, array: list[str]):
     tasks = []
@@ -108,8 +120,6 @@ class RealtyObj(PickleCache):
       async for chunk in response.aiter_bytes():
         image += chunk
     return image
-
-
 
   def _fill_client_data(self) -> dict:
     data = dict()
@@ -148,125 +158,265 @@ class RealtyObj(PickleCache):
     return data
 
 
+def parse_realty(link) -> list[dict]:
+  # soup = BeautifulSoup(req.text, 'lxml')
+  # await self.test_inner_url1_cache()
+  # await self.test_inner_url2_cache()
 
-
-
-
-
-
-
-class Parse(PickleCache, metaclass=AsyncInit):
-
-  async def __asyncinit__(self):
-    self.images: list[bytes] = []
-    self.client = await httpx.AsyncClient().__aenter__()
-
-
-  async def parse_realty(self, link) -> list[dict]:
-    req = await self.client.get(link)
-    # soup = BeautifulSoup(req.text, 'lxml')
-    # await self.test_inner_url1_cache()
-    # await self.test_inner_url2_cache()
-
-    # await self.test_url_text_cache()
+  # await self.test_url_text_cache()
+  with httpx.Client() as client:
+    req = client.get(link)
     soup = BeautifulSoup(req.text, 'lxml')
     cs = 'article[data-name="CardComponent"] > div:nth-child(1)'
 
     all_blocks = soup.select(cs)
     realty_mass = []
     for block in all_blocks:
-      ro = RealtyObj(self.client, block)
+      ro = RealtyObj(block)
       data = ro.client_data
       data.update({"KeyWay": ro.key_way})
       realty_mass.append(data)
     return realty_mass
-    # await asyncio.Event().wait()
+
 
 def realty_details(link: str) -> dict:
-  # text: str = await self.test_inner_url2_cache()
-  data = dict()
-  with httpx.Client() as client:
-    # client: AsyncClient
-    response = client.get(link)
-    soup = BeautifulSoup(response.text, 'lxml')
+  if DEBUG:
+    response = type("A", tuple(), {'text': PickleCache().test_inner_url2_cache()})
+  else:
+    response = httpx.get(link)
+  data: dict[Any] = dict()
 
-    for name_mark in details_data_marks:
-      data[name_mark] = None
-      match name_mark:
-        case 'MainNewTitle':
-          selector = soup.select_one(f'[data-name="{name_mark}"]')
-          if selector is not None:
-            data[name_mark] = selector.text
-        case 'AddressContainer':
-          selector = soup.select_one(f'[data-name="{name_mark}"]')
-          if selector is not None:
-            text_list = [x.text for x in selector.select(f'a')]
-            data[name_mark] = text_list
-        case 'UndergroundList':
-          selector = soup.select(f'[data-name="{name_mark}"] > [data-name="UndergroundItem"]')
-          data['UndergroundList'] = []
-          data['UndergroundMinutesList'] = []
-          for li in selector:
-            underground_name = li.select_one(f'div > a')
-            if underground_name is not None:
-              underground_name = underground_name.text
-            minutes = li.select_one(f'div + span')
-            if minutes is not None:
-              minutes = minutes.text
-            data['UndergroundList'].append(underground_name)
-            data['UndergroundMinutesList'].append(minutes)
-        case 'NewbuildingPriceInfo':
-          selector = soup.select_one(f'[data-name="{name_mark}"]')
-          if selector is not None:
-            data[name_mark] = selector.text.replace('\xa0', ' ')
-        case 'ObjectFactoids':
-          selector = soup.select_one(f'[data-name="{name_mark}"]')
-          if selector is not None:
-            data[name_mark] = selector.__str__()
-          # se2 = selector.find_all_next(attrs={'data-name': "ObjectFactoidsItem"})
-          # print(se2.__len__())
-        case 'Description':
-          selector = soup.select_one(f'[data-name="{name_mark}"]')
-          if selector is not None:
-            data[name_mark] = selector.text
-        case 'OfferGallery':
-          selector = soup.select_one(f'[data-name="{name_mark}"] [data-name="Scroller"] > ul > li > div > img:nth-last-child(1)')
-          if selector is not None:
-            mn = set([x.get('src') for x in selector.find_all('img')]) - {None}
-            data[name_mark] = list(mn)
-        case 'PaginationThumbsComponent':
-          data[name_mark] = [x.text for x in soup.select(f'[data-name="OfferGallery"] [data-name="{name_mark}"] > li > a > img[data-name="ThumbComponent"]')]
+  soup = BeautifulSoup(response.text, 'lxml')
+
+  for name_mark in details_data_marks:
+    data[name_mark] = None
+    match name_mark:
+      case 'PriceInfo':
+        selector = soup.select_one(f'[data-name="{name_mark}"] > [data-testid="price-amount"]')
+        if selector is not None:
+          data[name_mark] = selector.text
+      case 'MainNewTitle':
+        selector = soup.select_one(f'[data-name="{name_mark}"]')
+        if selector is not None:
+          data[name_mark] = selector.text
+      case 'AddressContainer':
+        selector = soup.select_one(f'[data-name="{name_mark}"]')
+        if selector is not None:
+          text_list = [x.text for x in selector.select(f'a')]
+          data[name_mark] = text_list
+      case 'UndergroundList':
+        selector = soup.select(f'[data-name="{name_mark}"] > [data-name="UndergroundItem"]')
+        data[name_mark] = []
+        for li in selector:
+          li = BeautifulSoup(li.__str__(), 'lxml')
+          underground_name = li.select_one(f'[data-name="UndergroundItem"] > a')
+          if underground_name is not None:
+            underground_name = underground_name.text
+          minutes = li.select_one(f'[data-name="UndergroundItem"] > span')
+          if minutes is not None:
+            minutes = minutes.text
+
+          underground_svg = li.select_one(f'[data-name="UndergroundItem"] > div > span')
+          if underground_svg is not None:
+            underground_svg = underground_svg.__str__()
+          data[name_mark].append({
+            "name": underground_name,
+            "minutes": minutes,
+            "svg": underground_svg
+          })
+      case 'NewbuildingPriceInfo':
+        selector = soup.select_one(f'[data-name="{name_mark}"]')
+        if selector is not None:
+          data[name_mark] = selector.text.replace('\xa0', ' ')
+      case 'ObjectFactoids':
+        selector = soup.select(f'[data-name="{name_mark}"] > [data-name="ObjectFactoidsItem"]')
+        print('ObjectFactoids')
+        data['ObjectFactoids'] = []
+        for li in selector:
+          picture = li.select_one(f'picture > img')
+          name_value = li.select(f'div:nth-child(2) > span')
+          if picture is not None:
+            picture = picture.get('src')
+          if name_value is not None:
+            name_value = [x.text for x in name_value]
+          data['ObjectFactoids'].append({
+            'picture': picture,
+            'name': name_value[0],
+            'value': name_value[1]
+          })
+
+      case 'Description':
+        selector = soup.select_one(f'[data-name="{name_mark}"]')
+        if selector is not None:
+          data[name_mark] = selector.text
+      case 'OfferGallery':
+        # print(soup.select_one(f'[data-name="{name_mark}"] [data-name="Scroller"] '))
+        selector = soup.select(
+          f'[data-name="{name_mark}"] [data-name="Scroller"] > ul > li > div > img:nth-last-child(1)')
+        if selector is not None:
+          mn = set([x.get('src') for x in selector]) - {None}
+          data[name_mark] = list(mn)
+      case 'PaginationThumbsComponent':
+        data[name_mark] = [x.get('src') for x in soup.select(
+          f'[data-name="OfferGallery"] [data-name="{name_mark}"] > li > a > img[data-name="ThumbComponent"]')]
+      case 'ObjectSummaryTitle':
+        selector = soup.select_one(f'[data-name="{name_mark}"]')
+        if selector is not None:
+          data[name_mark] = selector.text
+      case 'OfferFactItem':
+        data[name_mark] = []
+        selector = soup.select(f'[data-name="OfferFactItem"]')
+        for li in selector:
+
+          spans = li.select(f'span')
+          key, value, *_ = spans
+          if key is not None:
+            key = key.text
+          if value is not None:
+            value = value.text
+          data[name_mark].append({
+            "key": key,
+            "value": value
+          })
+      case 'OfferSummaryInfoLayout':
+        selector = soup.select(f'[data-name="OfferSummaryInfoLayout"] > [data-name="OfferSummaryInfoGroup"]')
+        data[name_mark] = []
+        for li in selector:
+          next_block = {
+            "title": None,
+            "containers": []
+          }
+
+          title = li.select_one(f'thead h2')
+          if title is not None:
+            title = title.text
+          next_block["title"] = title
+
+          params = li.select(f'tbody > tr')
+          storage = []
+          for lili in params:
+            key_value = lili.select(f'td')
+            key = None
+            value = None
+            if key_value[0] is not None:
+              key = key_value[0].text.replace('\xa0', ' ')
+            if key_value[1] is not None:
+              value = key_value[1].text.replace('\xa0', ' ')
+            storage.append({
+              "key": key,
+              "value": value
+            })
+          random.shuffle(storage)
+          next_block["containers"] = storage
+          data[name_mark].append(next_block)
+        # print(data[name_mark] )
+
+  # print(data)
+  return data
 
 
-    # print(data)
-    return data
+def get_recommendations():
+  print('get_recommendations')
+  if DEBUG:
+    text = PickleCache().test_recommendations_cache()
+  else:
+    response = httpx.get('https://www.cian.ru/recommendations/')
+    text = response.text
+  print('text ready')
+  soup = BeautifulSoup(text, 'lxml')
+  RecommendationsContainer = soup.select('[data-name="RecommendationsContainer"]')
+  recommendations = []
+  for rec in RecommendationsContainer:
+    RecommendationImages = rec.select('[data-name="RecommendationOffer"] > a > div > ul > li > img')
+    RecommendationImages = [x.get('src') for x in RecommendationImages]
+    LinkArea = rec.select_one('[data-name="LinkArea"]')
+    LinkArea = BeautifulSoup(LinkArea.__str__(), 'lxml')
+    Underground = LinkArea.select_one('[data-name="Underground"]')
+    Underground = BeautifulSoup(Underground.__str__(), 'lxml')
+    UndergroundIcon = Underground.select_one('[data-name="UndergroundIcon"]')
+    UndergroundIcon = BeautifulSoup(UndergroundIcon.__str__(), 'lxml').__str__()
+    UndergroundName = Underground.select_one('[data-name="Underground"] > span')
+    if UndergroundName is not None:
+      UndergroundName = UndergroundName.text
+    GeoTravelTime = Underground.select_one('[data-name="GeoTravelTime"]')
+    if GeoTravelTime is not None:
+      GeoTravelTime = GeoTravelTime.text
+    Price = LinkArea.select('[data-name="LinkArea"] > div')
+    if Price.__len__() > 0:
+      Price = Price[0].text
+    OtherInfo = LinkArea.select('[data-name="LinkArea"] > a')
+    if OtherInfo.__len__() > 1:
+      OtherInfo = OtherInfo[1].text
+    Geo = LinkArea.select_one('[data-name="LinkArea"] > div:nth-last-child(1)')
+    if Geo is not None:
+      Geo = Geo.text
+    recommendations.append({
+      "UndergroundIcon": UndergroundIcon,
+      "UndergroundName": UndergroundName,
+      "GeoTravelTime": GeoTravelTime,
+      "Price": Price,
+      "OtherInfo": OtherInfo,
+      "Geo": Geo,
+      "RecommendationImages": RecommendationImages
+    })
+  return recommendations
+
 
 def timecast(time_string: str) -> datetime.datetime:
   return datetime.datetime.strptime(time_string, '%Y-%m-%d %H:%M:%S')
+
 
 def timeisoformat(this_time: datetime.datetime | str) -> str:
   if type(this_time) is datetime.datetime:
     return this_time.isoformat(sep=' ').split('+')[0]
   return this_time
 
-
-mongo = pymongo.MongoClient("localhost", 27017)
+if ISDOCKER:
+  mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@mongodb:27017/")
+else:
+  mongo = pymongo.MongoClient()
 realty_objects_db: Collection = mongo.realty_objects.my_collection
 realty_details_db: Collection = mongo.realty_details.my_collection
-cian_api: CianApi = CianApi()
+recommendations_db: Collection = mongo.recommendations.my_collection
+print('mongo_db ready')
 
+cian_api: CianApi = CianApi()
 
 app = FastAPI()
 print("CIAN PARSER")
+
+
+async def recommendations():
+  return
+  while True:
+    print('yes')
+
+    if DEBUG:
+      if not list(recommendations_db.find()):
+        recommendations = get_recommendations()
+        recommendations_db.insert_many(recommendations)
+      return
+    else:
+      recommendations = get_recommendations()
+      recommendations_db.insert_many(recommendations)
+      print(recommendations)
+    await asyncio.sleep(60 * 60 * 24)
+
+
+@app.get('/api/ping')
+async def ping():
+  return 'yes'
 
 @app.post("/realty_objects")
 async def get_objects(request: fastapi.Request):
   json_response = await request.json()
   print(json_response)
   link = cian_api.get_url_to_pars(json_response)
-  parse = await Parse()
-  realty_objects = await parse.parse_realty(link)
+  realty_objects = parse_realty(link)
   print(realty_objects)
+  if DEBUG:
+    print('DEBUG')
+    return realty_objects
   realty_objects_db.insert_one(
     {"filter_request": json_response,
      "realty_objects": realty_objects,
@@ -274,8 +424,6 @@ async def get_objects(request: fastapi.Request):
   )
 
   return realty_objects
-
-
 
 
 @app.get("/realty_details/{base64_link}")
@@ -287,14 +435,22 @@ async def get_realty_details(base64_link: str):
     return db_res["details"]
   details = realty_details(link)
   print(details)
-  # realty_details_db.insert_one({
-  #   "link": link,
-  #   "base64_link": base64_link,
-  #   "details": details
-  # })
+  if DEBUG:
+    print('DEBUG')
+    return details
+  realty_details_db.insert_one({
+    "link": link,
+    "base64_link": base64_link,
+    "details": details
+  })
   return details
 
+async def main():
+  config = Config(app=app, host="0.0.0.0", port=50123, log_level="info")
+  server = Server(config)
+  asyncio.create_task(recommendations())
+  await server.serve()
 
 
-if __name__ == '__main__':
-  uvicorn.run(app, port=50123)
+if __name__ == "__main__":
+  asyncio.run(main())

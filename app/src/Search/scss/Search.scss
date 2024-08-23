@@ -1,0 +1,89 @@
+@import '../../index.scss';
+
+
+
+.Search {
+  display: flex;
+  position: relative;
+  width: 100%;
+  & .realty_objects {
+    display: inline-block;
+    position: absolute;
+    right: 0;
+    width: 75%;
+    height: 100%;
+  }
+  & .SearchASide {
+    z-index: 50;
+    display: inline-block;
+    width: 20%;
+    margin-left: 5%;
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 20px;
+    // 
+    position: relative;
+    & > button {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.05);
+      font-size: .9rem;
+      position: relative;
+
+      & > .load_square {
+        // display: none;
+        z-index: 100;
+        animation-name: load-animation;
+        animation-duration: 1s;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+        position: absolute;
+        $square-size: 15px;
+        width: $square-size;
+        height: $square-size;
+        top: calc(50% - $square-size / 2);
+        left: calc(50% - $square-size / 2);
+        user-select: none;
+        pointer-events: none;
+        border-radius: 50%;
+        border: 1px solid;
+        border-color: black transparent;
+        // border-left: 1px solid black;
+        // border-right: 1px solid black;
+        // border-top: none;
+      }
+    }
+
+    & > div:nth-child(1) {
+      width: 100%;
+      height: 10px;
+    }
+    
+    & b {
+      padding-top: 20px;
+      font-size: 0.8rem;
+    }
+    & input[type="checkbox"], input[type="radio"] {
+      transform: scale(1.3);
+    }
+    & input[type=""] {
+      transform: scale(1.3);
+    }
+    & label {
+      margin-left: 10px;
+      font-size: .8rem;
+    }
+  }
+}
+
+
+@keyframes load-animation {
+  
+  0% {
+    
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

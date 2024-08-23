@@ -1,0 +1,143 @@
+import os
+
+from pymongo.collection import Collection
+
+print('FastAPI server started')
+
+import pymongo
+import uvicorn
+from fastapi import FastAPI, Request
+
+import asyncio
+import base64
+import fnmatch
+import random
+import time
+
+import httpx
+import psycopg2
+
+# conn = psycopg2.connect(
+#     host="postgres",
+#     database="postgres",
+#     user="postgres",
+#     password="password",
+# )
+# cursor = conn.cursor()
+ISDOCKER = os.environ.get('ISDOCKER', False) == '1'
+
+parser_ip = 'fastapi_server' if ISDOCKER else 'localhost'
+parser_port = 50123
+
+parser_way = f'http://{parser_ip}:{parser_port}'
+
+connection = psycopg2.connect(
+  host="postgres" if ISDOCKER else "localhost",
+  database="postgres",
+  user="postgres",
+  password="postgresql_pass",
+  port='5432',
+
+)
+cursor = connection.cursor()
+# cursor.execute(f'''SET client_encoding TO 'UTF8';''')
+# connection.commit()
+
+app = FastAPI()
+
+
+@app.get("/api/reviews/{count}")
+async def read_root(count: int):
+  # count
+  cursor.execute(f'''SELECT fullname, text_ FROM reviews;''')
+  data = []
+  mass = cursor.fetchall()
+  random.shuffle(mass)
+  mass = mass[:count]
+  for fullname, text in mass:
+    data.append({
+      "FullName": fullname,
+      # "Text": uuid.uuid4().hex + uuid.uuid4().hex + 2 * uuid.uuid4().hex
+      "Text": text
+    })
+  return data
+
+
+if ISDOCKER:
+  mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@mongodb:27017/")
+else:
+  mongo = pymongo.MongoClient()
+realty_objects_db: Collection = mongo.realty_objects.my_collection
+realty_details_db: Collection = mongo.realty_details.my_collection
+recommendations_db: Collection = mongo.recommendations.my_collection
+print('mongo_db ready')
+
+
+# async def random_realty_objs():
+#   response = []
+#   for i in range(12):
+#     response.append({})
+#     for mark in client_marks:
+#       response[-1][mark] = uuid.uuid4()
+#   return response
+def get_all_recs():
+  return list(recommendations_db.find({"_id": {"$exists": True}}, {"_id": 0}))
+
+
+@app.get("/api/recommendations")
+async def recommendations():
+  recs = get_all_recs()
+  print(recs)
+  if not recs:
+    while True:
+      recs = get_all_recs()
+      if recs:
+        break
+      await asyncio.sleep(1)
+  return recs
+
+
+@app.post("/realty_objs/get")
+async def realty_objs_get(request: Request):
+  json_request = await request.json()
+  # await asyncio.sleep(1)
+  # return await random_realty_objs()
+  print(json_request)
+  realty_result = realty_objects_db.find_one({"filter_request": json_request})
+  if realty_result is None:
+    async with httpx.AsyncClient() as client:
+      post_response = await client.post(f"{parser_way}/realty_objects", json=json_request)
+      realty_result = post_response.json()
+  else:
+    realty_result = realty_result["realty_objects"]
+  return realty_result
+
+
+@app.get("/realty_objs/realty_details/{id_string}")
+async def realty_details(id_string: str):
+  # await asyncio.Event().wait()
+  real_link = base64.b64decode(id_string.replace('|', '/')).decode('utf-8')
+  print(real_link)
+  # real_link = 'https://www.cian.ru/sale/flat/305311557/'
+  if not fnmatch.fnmatch(real_link, 'https://www.cian.ru/*/*/*'):
+    print('link error')
+    return {}
+  details = realty_details_db.find_one({"link": real_link})
+  if details is None:
+    async with httpx.AsyncClient() as client:
+      post_response = await client.get(f"{parser_way}/realty_details/{id_string}")
+      return post_response.json()
+  print('cache')
+  return details["details"]
+
+
+@app.get("/api/contact_info")
+async def get_phone():
+  return {
+    "phone": '+7 (999) 999-99-99',
+    "telegram": 'https://t.me/username'
+  }
+
+
+if __name__ == "__main__":
+  uvicorn.run(app, host="0.0.0.0", port=10000)

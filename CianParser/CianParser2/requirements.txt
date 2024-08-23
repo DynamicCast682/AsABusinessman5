@@ -1,4 +1,8 @@
 beautifulsoup4
 requests
-selenium
-webdriver_manager
+pymongo
+fastapi
+httpx
+uvicorn
+psycopg2
+lxml
