@@ -1,23 +1,21 @@
-# Use the official Node.js image as the base image
-FROM node
 
-# Set the working directory inside the container
+FROM nginx:latest
+
 WORKDIR /app
+RUN sudo apt update
+RUN sudo apt install snapd
+RUN sudo apt-get remove certbot
+RUN sudo snap install --classic certbot
+RUN git clone https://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@github.com/DynamicCast682/AsABusinessman5.git
+RUN mv ./AsABusinessman5/app/dist /var/www/dist
+COPY ./AsABusinessman5/app/nginx.conf /etc/nginx/nginx.conf
+COPY ./default /etc/nginx/sites-enabled/default
+RUN rm -rf /var/www/html
 
-# Copy the package.json and package-lock.json files to the working directory
-COPY package*.json ./
 
-# Install project dependencies
-RUN npm install
-RUN npm i -g serve
 
-# Copy the entire project directory to the working directory
-COPY . .
 
-# Build the project using Vite
-RUN npm run build
+EXPOSE 80
 
-# Set the command to run the project in the 'dist' directory
-CMD ["npm", "run", "preview"]
-# CMD ["serve", "-s", "dist", "-l", "5173"]
-# CMD ["node", "dist/index.js"]
+CMD ["nginx", "-g", "daemon off;"]
+
