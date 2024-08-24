@@ -1,0 +1,1 @@
+mv ./default /etc/nginx/sites-available/
