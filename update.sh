@@ -3,7 +3,7 @@
 git pull origin main
 
 
-mv ./app/dist /var/www/dist
+cp -r ./app/dist /var/www/dist
 
 sudo service nginx restart
 
