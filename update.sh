@@ -5,6 +5,6 @@ git pull origin main
 
 cp -r ./app/dist /var/www/dist
 
-sudo service nginx restart
+sudo systemctl restart nginx
 
 echo end
