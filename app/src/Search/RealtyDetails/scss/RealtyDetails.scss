@@ -221,12 +221,13 @@
         position: relative;
         height: 68px;
         width: 100%;
-        transform: translate();
+        
         // width: calc(3 * 100vw);
 
 
 
         &>.InfMiniImages {
+          transition: 1s transform;
           z-index: 200;
           display: flex;
 

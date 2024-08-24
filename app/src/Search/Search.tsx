@@ -15,7 +15,8 @@ type State = {
   realty_objects: RealtyObjectsResponse,
   onLoad: boolean,
   pageList: number[],
-  showChangePager: boolean
+  showChangePager: boolean,
+  ASideWodth: number // Add the missing property
 };
 type Props = any;
 
@@ -40,9 +41,10 @@ class SearchInner extends React.Component<Props, State> {
   last_filter_props: string;
   constructor(props: any) {
     super(props);
-    
+
     this.state = {
       pageList: this.transformPageList(1),
+      ASideWodth: -1,
       onLoad: false,
       showChangePager: false,
       filter_props: {
@@ -75,7 +77,7 @@ class SearchInner extends React.Component<Props, State> {
     this.last_filter_props = '';
     this.setBuyRent = this.setBuyRent.bind(this);
     this.setFilterOfferType = this.setFilterOfferType.bind(this);
-    
+
   }
   transformPageList = (num: number) => {
     let num_list = [];
@@ -104,14 +106,23 @@ class SearchInner extends React.Component<Props, State> {
   }
   componentDidMount(): void {
     this.getRealties();
-    
+
   }
   componentDidUpdate(prevProps: Readonly<any>, prevState: Readonly<State>, snapshot?: any): void {
     console.log(this.props.page)
     const real_page = Number(this.props.page);
+    let realty_objects: HTMLElement | null = document.querySelector('.realty_objects') as HTMLElement;
+    let asideWidth = realty_objects ? realty_objects.clientHeight : -1;
+    if (this.state.ASideWodth !== asideWidth) {
+      this.setState({ ASideWodth: asideWidth })
+      const aside = document.querySelector('.StickyASide') as HTMLElement;
+      aside.style.height = `${asideWidth}px`;
+
+      
+    }
     if (this.state.filter_props.Page !== real_page) {
       this.state.filter_props.Page = real_page;
-      this.setState({pageList: this.transformPageList(real_page)})
+      this.setState({ pageList: this.transformPageList(real_page) })
       this.getRealties();
       window.scrollTo(0, 0)
     }
@@ -130,6 +141,10 @@ class SearchInner extends React.Component<Props, State> {
         showChangePager: true
       })
     })
+    const searchElement = document.getElementById('Search');
+    if (searchElement) {
+      searchElement.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
 
@@ -137,22 +152,25 @@ class SearchInner extends React.Component<Props, State> {
     const FilterLoad = [];
 
     return (
-      <div className="Search">
-        <div key={0} className="SearchASide">
-          <div></div>
-          <button type="button" className="btn btn-light" onClick={this.getRealties}>
-            
-            <span>{this.state.onLoad ? '\xa0' : 'Применить'}</span>
-            <div className="load_square" style={{ opacity: this.state.onLoad ? 1 : 0 }}></div>
-          </button>
-          <b>Найти</b>
-          <FilterGeo key={0} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></FilterGeo>
-          <b>Тип</b>
-          <BuyRent key={1} filter_props={this.state.filter_props} callback={this.setBuyRent}></BuyRent>
-          <b>Жилая</b>
-          <FilterOfferType key={2} filter_props={this.state.filter_props} callback={this.setFilterOfferType}></FilterOfferType>
-          <DinamicASidePart key={3} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></DinamicASidePart>
+      <div className="Search" id="Search">
+        <div className="StickyASide">
+          <div key={0} className="SearchASide">
+            <div></div>
+            <button type="button" className="btn btn-light" onClick={this.getRealties}>
+
+              <span>{this.state.onLoad ? '\xa0' : 'Применить'}</span>
+              <div className="load_square" style={{ opacity: this.state.onLoad ? 1 : 0 }}></div>
+            </button>
+            <b>Найти</b>
+            <FilterGeo key={0} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></FilterGeo>
+            <b>Тип</b>
+            <BuyRent key={1} filter_props={this.state.filter_props} callback={this.setBuyRent}></BuyRent>
+            <b>Жилая</b>
+            <FilterOfferType key={2} filter_props={this.state.filter_props} callback={this.setFilterOfferType}></FilterOfferType>
+            <DinamicASidePart key={3} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></DinamicASidePart>
+          </div>
         </div>
+
         <div key={1} className="realty_objects">
           {this.state.realty_objects.map((item, index: number) => {
             return (

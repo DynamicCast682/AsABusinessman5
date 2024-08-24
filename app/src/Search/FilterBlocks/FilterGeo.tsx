@@ -21,7 +21,7 @@ export default class FilterGeo extends Component<Props, State> {
           value={p}
           onChange={(event: ChangeEvent | any) => {
             this.props.filter_props.FilterGeo.query = event.target.value
-            // this.props.FilterCallback({}) 
+            this.props.FilterCallback({}) 
           }} />
       </div>
     )

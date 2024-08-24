@@ -1,5 +1,6 @@
 import os
 
+import requests
 from pymongo.collection import Collection
 
 print('FastAPI server started')
@@ -31,15 +32,22 @@ parser_port = 50123
 
 parser_way = f'http://{parser_ip}:{parser_port}'
 
-connection = psycopg2.connect(
-  host="postgres" if ISDOCKER else "localhost",
-  database="postgres",
-  user="postgres",
-  password="postgresql_pass",
-  port='5432',
 
-)
-cursor = connection.cursor()
+while True:
+  try:
+    connection = psycopg2.connect(
+      host="postgres" if ISDOCKER else "localhost",
+      database="postgres",
+      user="postgres",
+      password="postgresql_pass",
+      port='5432',
+    )
+    cursor = connection.cursor()
+    break
+  except:
+    print('postgresql error')
+    time.sleep(1)
+
 # cursor.execute(f'''SET client_encoding TO 'UTF8';''')
 # connection.commit()
 
@@ -64,7 +72,13 @@ async def read_root(count: int):
 
 
 if ISDOCKER:
-  mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@mongodb:27017/")
+  while True:
+    try:
+      mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@mongodb:27017/")
+      break
+    except:
+      print('mongodb error')
+      time.sleep(1)
 else:
   mongo = pymongo.MongoClient()
 realty_objects_db: Collection = mongo.realty_objects.my_collection
@@ -105,10 +119,10 @@ async def realty_objs_get(request: Request):
   print(json_request)
   realty_result = realty_objects_db.find_one({"filter_request": json_request})
   if realty_result is None:
-    async with httpx.AsyncClient() as client:
-      post_response = await client.post(f"{parser_way}/realty_objects", json=json_request)
-      realty_result = post_response.json()
+    post_response = requests.post(f"{parser_way}/realty_objects", json=json_request)
+    realty_result = post_response.json()
   else:
+    print('cache')
     realty_result = realty_result["realty_objects"]
   return realty_result
 
@@ -119,7 +133,7 @@ async def realty_details(id_string: str):
   real_link = base64.b64decode(id_string.replace('|', '/')).decode('utf-8')
   print(real_link)
   # real_link = 'https://www.cian.ru/sale/flat/305311557/'
-  if not fnmatch.fnmatch(real_link, 'https://www.cian.ru/*/*/*'):
+  if not fnmatch.fnmatch(real_link, 'https://*.cian.ru/*/*/*'):
     print('link error')
     return {}
   details = realty_details_db.find_one({"link": real_link})

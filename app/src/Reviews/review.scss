@@ -9,7 +9,7 @@ $black_green: rgb(111, 214, 181);
   height: 225px;
   width: $reviews_block_width;
   border-radius: 20px;
-  border: 2px solid $white_green;
+  border: 2px solid rgb(96, 52, 148);
 
 }
 .reviews_block {
@@ -19,7 +19,7 @@ $black_green: rgb(111, 214, 181);
   transition: 0.2s border;
 }
 .reviews_block:hover {
-  border: 5px solid $white_green;
+  border: 5px solid rgb(96, 52, 148);
 }
 
 .inner_review_block {

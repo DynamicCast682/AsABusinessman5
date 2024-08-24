@@ -104,7 +104,7 @@ class CianApi:
         offer_type_mass.append(f'office_type[0]=6')
 
     location_id: int = self._get_location_id(location)
-
+    print(f'{location_id=}')
     # get request params
     params.update(FilterPrice)
     params.update({
@@ -142,6 +142,7 @@ class CianApi:
       "dealType": "sale",
       "offerType": "flat",
       "source": "mainpage",
+
     }
 
     url = self._get_req_url(f"{self._link_api_}/geo-suggest/v2/suggest/", params)

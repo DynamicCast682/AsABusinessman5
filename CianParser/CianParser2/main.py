@@ -1,5 +1,7 @@
 # offer_seller_type%5B0%5D=2
 # p=2 page
+import requests
+
 print('Parser server started')
 import asyncio
 import base64
@@ -82,7 +84,7 @@ class PickleCache:
 
   @pickle_cache(f'test_recommendations.dat')
   def test_recommendations_cache(self: "Parse"):
-    return httpx.get('https://www.cian.ru/recommendations/')
+    return requests.get('https://www.cian.ru/recommendations/')
 
 
 class RealtyObj(PickleCache):
@@ -164,30 +166,45 @@ def parse_realty(link) -> list[dict]:
   # await self.test_inner_url2_cache()
 
   # await self.test_url_text_cache()
-  with httpx.Client() as client:
-    req = client.get(link)
-    soup = BeautifulSoup(req.text, 'lxml')
-    cs = 'article[data-name="CardComponent"] > div:nth-child(1)'
+  req = requests.get(link)
+  # p = open('site2.html', 'w')
+  # p.write(req.text)
+  # p.close()
+  soup = BeautifulSoup(req.text, 'lxml')
+  cs = 'article[data-name="CardComponent"] > div:nth-child(1)'
+  all_blocks = soup.select(cs)
+  realty_mass = []
+  for block in all_blocks:
+    ro = RealtyObj(block)
+    data = ro.client_data
+    data.update({"KeyWay": ro.key_way})
+    realty_mass.append(data)
+  return realty_mass
 
-    all_blocks = soup.select(cs)
-    realty_mass = []
-    for block in all_blocks:
-      ro = RealtyObj(block)
-      data = ro.client_data
-      data.update({"KeyWay": ro.key_way})
-      realty_mass.append(data)
-    return realty_mass
 
 
-def realty_details(link: str) -> dict:
+
+
+
+
+
+
+
+
+
+def realty_details(link: str) -> dict | None:
   if DEBUG:
     response = type("A", tuple(), {'text': PickleCache().test_inner_url2_cache()})
   else:
-    response = httpx.get(link)
+    response = requests.get(link)
+  # p = open('site.html', 'w')
+  # p.write(response.text)
+  # p.close()
   data: dict[Any] = dict()
 
   soup = BeautifulSoup(response.text, 'lxml')
-
+  if soup.select_one(f'article > h5[class="error-code"]') is not None:
+    return None
   for name_mark in details_data_marks:
     data[name_mark] = None
     match name_mark:
@@ -320,7 +337,7 @@ def get_recommendations():
   if DEBUG:
     text = PickleCache().test_recommendations_cache()
   else:
-    response = httpx.get('https://www.cian.ru/recommendations/')
+    response = requests.get('https://www.cian.ru/recommendations/')
     text = response.text
   print('text ready')
   soup = BeautifulSoup(text, 'lxml')
@@ -371,8 +388,15 @@ def timeisoformat(this_time: datetime.datetime | str) -> str:
     return this_time.isoformat(sep=' ').split('+')[0]
   return this_time
 
+
 if ISDOCKER:
-  mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@mongodb:27017/")
+  while True:
+    try:
+      mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@mongodb:27017/")
+      break
+    except:
+      print('mongodb error')
+      time.sleep(1)
 else:
   mongo = pymongo.MongoClient()
 realty_objects_db: Collection = mongo.realty_objects.my_collection
@@ -407,11 +431,13 @@ async def recommendations():
 async def ping():
   return 'yes'
 
+
 @app.post("/realty_objects")
 async def get_objects(request: fastapi.Request):
   json_response = await request.json()
   print(json_response)
   link = cian_api.get_url_to_pars(json_response)
+  print(f'{link=}')
   realty_objects = parse_realty(link)
   print(realty_objects)
   if DEBUG:
@@ -433,17 +459,26 @@ async def get_realty_details(base64_link: str):
   if db_res is not None:
     print('cache')
     return db_res["details"]
+
+  st = datetime.datetime.now()
   details = realty_details(link)
+  en = datetime.datetime.now()
+  print('seconds', (en - st).total_seconds())
   print(details)
   if DEBUG:
     print('DEBUG')
     return details
+  if details is None:
+    details = {
+      "error": True
+    }
   realty_details_db.insert_one({
     "link": link,
     "base64_link": base64_link,
     "details": details
   })
   return details
+
 
 async def main():
   config = Config(app=app, host="0.0.0.0", port=50123, log_level="info")

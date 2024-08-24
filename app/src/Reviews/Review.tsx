@@ -76,7 +76,7 @@ export default class ReviewBlock extends React.Component<any, any> {
 
   }
   componentDidMount(): void {
-    this.move_interval_id = setInterval(this.move, 5);
+    this.move_interval_id = setInterval(this.move, 50);
   }
   componentWillUnmount(): void {
     clearInterval(this.move_interval_id);

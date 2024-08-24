@@ -37,8 +37,11 @@ body {
   
 }
 @media (max-width: 1600px) {
+  // body, #root {
+  //   width: 100vw;
+  // }
   body, #root {
-    width: 100vw;
+    min-width: 1600px;
   }
 }
 @media (min-width: 1600px) {

@@ -11,14 +11,13 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/realty_objs': {
-        target: isDocker ? "http://fastapi_server:10000/" : "http://127.0.0.1:10000/",
+        target: "http://127.0.0.1:10000/",
         changeOrigin: true,
       },
       '/api': {
-        target: isDocker ? "http://fastapi_server:10000/" : "http://127.0.0.1:10000/",
+        target: "http://127.0.0.1:10000/",
         changeOrigin: true,
       }
-
     }
   },
   plugins: [

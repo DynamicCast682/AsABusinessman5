@@ -25,6 +25,7 @@ class RealtyDetailsInner extends Component<Props, State> {
     this.state = {
       telegram: '#',
       phone: '+7 (999) 999-99-99',
+      error: false,
       details: {
         PaginationThumbsComponent: [],
         ObjectFactoids: [],
@@ -58,14 +59,26 @@ class RealtyDetailsInner extends Component<Props, State> {
   getDetails = () => {
     fetch(`/realty_objs/realty_details/${this.props.KeyWay}`).then((res: any) => res.json()).then((data: any) => {
       console.log(data)
-      this.setState({
-        details: data,
-        NowImageLink: data.OfferGallery[0] ? data.OfferGallery[0] : data.PaginationThumbsComponent[0].replace(/2\.jpg/g, "1.jpg"),
-        MainImageLoading: false
-      })
+      if (data.error) {
+        this.setState({
+          error: true
+        })
+      } else {
+        this.setState({
+          details: data,
+          NowImageLink: data.PaginationThumbsComponent[0] ? data.PaginationThumbsComponent[0].replace(/2\.jpg/g, "1.jpg") : '',
+          MainImageLoading: false
+        })
+      }
+      
     })
   }
   render() {
+    if (this.state.error) {
+      return (
+        <div>Error</div>
+      )
+    }
     return (
       <div className="Details">
         <div className="MainFrame">
@@ -82,7 +95,7 @@ class RealtyDetailsInner extends Component<Props, State> {
               )
             })}
           </div>
-          <div className="AddressContainer">{this.state.details.AddressContainer.join(', ')}</div>
+          <div className="AddressContainer">{this.state.details.AddressContainer ? this.state.details.AddressContainer.join(', ') : ''}</div>
           <div className="OfferGallery">
             <div className="MainImage">
               <img src={this.state.NowImageLink}
@@ -191,7 +204,7 @@ class RealtyDetailsInner extends Component<Props, State> {
     const miniImages = document.querySelectorAll('.MiniImages img') || [];
     const miniImagesLength = miniImages.length;
     const miniImagesGap = 10;
-    const midlePosition = miniImagesWidth / 2;
+    const midlePosition = (-this.state.ImagesBarPosition - this.state.ImagesBarPosition + miniImagesWidth) / 2;
     const BlockWidth = 64;
     const BlockPosition = i * (BlockWidth + miniImagesGap);
     const MaxImagesWidth = miniImagesLength * BlockWidth + (miniImagesLength - 1) * miniImagesGap;
@@ -206,8 +219,10 @@ class RealtyDetailsInner extends Component<Props, State> {
       // +
       ImagesBarPosition = this.state.ImagesBarPosition + abs_diff
     }
-    ImagesBarPosition = Math.max(0, Math.min(ImagesBarPosition, MaxImagesWidth - miniImagesWidth));
-
+    // MaxImagesWidth - miniImagesWidth
+    console.log(ImagesBarPosition)
+    ImagesBarPosition = Math.min(0, Math.max(ImagesBarPosition, -(MaxImagesWidth - miniImagesWidth)));
+    console.log(ImagesBarPosition)
 
     this.setState({
       NowImageIndex: i,
