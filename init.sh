@@ -1,1 +1,1 @@
-mv ./default /etc/nginx/sites-available/
+cp -r ./default /etc/nginx/sites-available/
