@@ -1,14 +1,16 @@
 version: '3'
 services:
-  nginx:
-    image: nginx
-    ports:
-      - "80:80"
+  # nginx:
+  #   image: nginx
+  #   ports:
+  #     - "80:80"
     # restart: always
   postgres:
     image: postgres
     ports:
       - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
     environment:
       POSTGRES_PASSWORD: postgresql_pass
     # restart: always
@@ -17,6 +19,8 @@ services:
     image: mongo
     ports:
       - "27017:27017"
+    volumes:
+      - ./mongo_data:/data/db
     environment:
       MONGO_INITDB_ROOT_USERNAME: user
       MONGO_INITDB_ROOT_PASSWORD: mongodb_pass
