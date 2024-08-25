@@ -33,20 +33,20 @@ parser_port = 50123
 parser_way = f'http://{parser_ip}:{parser_port}'
 
 
-while True:
-  try:
-    connection = psycopg2.connect(
-      host="postgres" if ISDOCKER else "localhost",
-      database="postgres",
-      user="postgres",
-      password="postgresql_pass",
-      port='5432',
-    )
-    cursor = connection.cursor()
-    break
-  except:
-    print('postgresql error')
-    time.sleep(1)
+# while True:
+#   try:
+#     connection = psycopg2.connect(
+#       host="postgres" if ISDOCKER else "localhost",
+#       database="postgres",
+#       user="postgres",
+#       password="postgresql_pass",
+#       port='5432',
+#     )
+#     cursor = connection.cursor()
+#     break
+#   except:
+#     print('postgresql error')
+#     time.sleep(1)
 
 # cursor.execute(f'''SET client_encoding TO 'UTF8';''')
 # connection.commit()
@@ -54,21 +54,6 @@ while True:
 app = FastAPI()
 
 
-@app.get("/api/reviews/{count}")
-async def read_root(count: int):
-  # count
-  cursor.execute(f'''SELECT fullname, text_ FROM reviews;''')
-  data = []
-  mass = cursor.fetchall()
-  random.shuffle(mass)
-  mass = mass[:count]
-  for fullname, text in mass:
-    data.append({
-      "FullName": fullname,
-      # "Text": uuid.uuid4().hex + uuid.uuid4().hex + 2 * uuid.uuid4().hex
-      "Text": text
-    })
-  return data
 
 
 if ISDOCKER:
@@ -84,6 +69,7 @@ else:
 realty_objects_db: Collection = mongo.realty_objects.my_collection
 realty_details_db: Collection = mongo.realty_details.my_collection
 recommendations_db: Collection = mongo.recommendations.my_collection
+reviews_db: Collection = mongo.reviews.my_collection
 print('mongo_db ready')
 
 
@@ -94,6 +80,13 @@ print('mongo_db ready')
 #     for mark in client_marks:
 #       response[-1][mark] = uuid.uuid4()
 #   return response
+
+@app.get("/api/reviews/{count}")
+async def read_root(count: int):
+  l = list(reviews_db.find({'approved': True}))[:count]
+  random.shuffle(l)
+  return l
+
 def get_all_recs():
   return list(recommendations_db.find({"_id": {"$exists": True}}, {"_id": 0}))
 

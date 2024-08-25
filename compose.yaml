@@ -5,14 +5,14 @@ services:
   #   ports:
   #     - "80:80"
     # restart: always
-  postgres:
-    image: postgres
-    ports:
-      - "5432:5432"
-    volumes:
-      - ./postgres_data:/var/lib/postgresql/data
-    environment:
-      POSTGRES_PASSWORD: postgresql_pass
+  # postgres:
+  #   image: postgres
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - ./postgres_data:/var/lib/postgresql/data
+  #   environment:
+  #     POSTGRES_PASSWORD: postgresql_pass
     # restart: always
 
   mongodb:
@@ -34,7 +34,7 @@ services:
     environment:
       ISDOCKER: 1
     depends_on:
-      - postgres
+      # - postgres
       - mongodb
 
   cian_parser2:
@@ -45,7 +45,7 @@ services:
     environment:
       ISDOCKER: 1
     depends_on:
-      - postgres
+      # - postgres
       - mongodb
 
   # app:

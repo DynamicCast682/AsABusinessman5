@@ -5,6 +5,6 @@ WORKDIR /app
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-EXPOSE 50123
+# EXPOSE 50123
 
 ENTRYPOINT ["python", "-u", "main.py"]
