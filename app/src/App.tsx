@@ -14,10 +14,6 @@ import Main from './Main';
 
 
 export default function App() {
-  const style = {
-    width: '100%',
-    heigth: '800px'
-  }
   return (
     <BrowserRouter>
       <Routes>
