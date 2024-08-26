@@ -1,6 +1,7 @@
 import fnmatch
 import json
 import os
+import random
 import sys
 
 import pymongo
@@ -31,14 +32,10 @@ def activate(func):
 def test():
   print('yes')
 
+
 @activate
-def __push_remote():
-  local_mongo = pymongo.MongoClient()
-  local_reviews_db = local_mongo.reviews.my_collection
-  remote_reviews_db.insert_many(list(local_reviews_db.find()))
-  print('pushed')
-@activate
-def parse():
+def _parse():
+  input('WARNING')
   number = 0
   while True:
     req = requests.get(f"https://ksota.ru/otzyvy/?PAGEN_1={number}")
@@ -69,30 +66,51 @@ def parse():
       })
     number += 1
 
+@activate
+def _change_watch_bool2int():
+  input('WARNING')
+  l = list(remote_reviews_db.find())
+  for item in l:
+    item['watched'] = int(item['watched'])
+  remote_reviews_db.delete_many({})
+  remote_reviews_db.insert_many(l)
+  print('done')
 
-
+@activate
+def _push_remote():
+  input('WARNING')
+  local_mongo = pymongo.MongoClient()
+  local_reviews_db = local_mongo.reviews.my_collection
+  remote_reviews_db.delete_many({})
+  remote_reviews_db.insert_many(list(local_reviews_db.find()))
+  print('pushed')
 @activate
 def watch():
   while True:
-    review: dict = remote_reviews_db.find_one({'watched': False})
-    remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'watched': 1}})
-    if review is None:
+    reviews: list = list(remote_reviews_db.find({'watched': 0, 'approved': False}))
+
+
+    if not reviews:
       print('end')
       break
+    random.shuffle(reviews)
+    review = reviews[0]
+
+    # remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'watched': 1}})
     review_print = review.copy()
     review_print.pop('_id')
     # review_print["Text"] = review_print["Text"].encode('utf-8').decode('utf-8')
     os.system('cls')
+    print(f'{list(remote_reviews_db.find({"approved": True})).__len__()}/{reviews.__len__()}')
     print('-------------------------------------------')
     print(json.dumps(review_print, indent=4, ensure_ascii=False))
 
-    string = input()
+    string = input('[y/n]: ')
     if string == 'y':
       remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'approved': True}})
     elif string == 'n':
       remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'approved': False}})
     else:
-      remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'watched': 2}})
       continue
     remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'watched': 2}})
 
@@ -100,6 +118,8 @@ def watch():
 
 @activate
 def all():
-  parse()
+  input('WARNING')
+  _parse()
   watch()
   print('end')
+

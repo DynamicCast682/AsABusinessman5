@@ -43,7 +43,7 @@ server {
         # Add index.php to the list if you are using PHP
         index index.html index.htm index.nginx-debian.html;
 
-        server_name _;
+        server_name crystal-realty.ru;
 
         # location ~* \.(js|css)$ {
         #     root /var/www/dist/assets;

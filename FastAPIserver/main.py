@@ -48,12 +48,12 @@ parser_way = f'http://{parser_ip}:{parser_port}'
 #     print('postgresql error')
 #     time.sleep(1)
 
-# cursor.execute(f'''SET client_encoding TO 'UTF8';''')
+# cursor.execute(f'''SET client_encod ing TO 'UTF8';''')
 # connection.commit()
 
 app = FastAPI()
 
-
+MONGOREMOTE = True
 
 
 if ISDOCKER:
@@ -64,8 +64,12 @@ if ISDOCKER:
     except:
       print('mongodb error')
       time.sleep(1)
+elif MONGOREMOTE:
+  mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@31.172.64.4:27017/")
+
 else:
   mongo = pymongo.MongoClient()
+
 realty_objects_db: Collection = mongo.realty_objects.my_collection
 realty_details_db: Collection = mongo.realty_details.my_collection
 recommendations_db: Collection = mongo.recommendations.my_collection
@@ -82,13 +86,13 @@ print('mongo_db ready')
 #   return response
 
 @app.get("/api/reviews/{count}")
-async def read_root(count: int):
-  l = list(reviews_db.find({'approved': True}))[:count]
+async def reviews(count: int):
+  l = list(reviews_db.find({'approved': True}, {"_id": False}))[:count]
   random.shuffle(l)
   return l
 
 def get_all_recs():
-  return list(recommendations_db.find({"_id": {"$exists": True}}, {"_id": 0}))
+  return list(recommendations_db.find({"_id": {"$exists": True}}, {"_id": False, "time": False}))
 
 
 @app.get("/api/recommendations")

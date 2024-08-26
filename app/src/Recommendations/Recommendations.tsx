@@ -11,6 +11,7 @@ type RecommendationsProps = {
   OtherInfo: string;
   Geo: string;
   RecommendationImages: string[];
+  Link: string;
 }[]
 
 type Props = any
@@ -64,7 +65,7 @@ class Recommendations extends Component<Props, State> {
           {this.state.recommendations.slice(0, 9).map((recommendation, index) => {
             return (
               <div key={index} className="Recommendation">
-
+                <Link to={`../object/${recommendation.Link}`}/>
                 <div className="Recommendation__RecommendationImages">
                   <span className="before"><ArrowBack></ArrowBack></span>
                   <span className="after"><ArrowForward></ArrowForward></span>

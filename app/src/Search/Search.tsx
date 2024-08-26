@@ -39,9 +39,10 @@ export default function (props: Props) {
 
 class SearchInner extends React.Component<Props, State> {
   last_filter_props: string;
+  main_page: boolean;
   constructor(props: any) {
     super(props);
-
+    this.main_page = props.main_page ? props.main_page : false;
     this.state = {
       pageList: this.transformPageList(1),
       ASideWodth: -1,
@@ -142,7 +143,8 @@ class SearchInner extends React.Component<Props, State> {
       })
     })
     const searchElement = document.getElementById('Search');
-    if (searchElement) {
+    if (searchElement && !this.main_page) {
+      console.log('scroll')
       searchElement.scrollIntoView({ behavior: 'smooth' });
     }
   }
@@ -189,7 +191,7 @@ class SearchInner extends React.Component<Props, State> {
                       onChange={() => null}>
                       {item}
                     </button>
-                    <Link to={`?page=${item}`} />
+                    <Link to={`/search?page=${item}`} />
                   </div>
 
                 )

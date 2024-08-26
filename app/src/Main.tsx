@@ -15,7 +15,7 @@ export default class Main extends Component<Props, State> {
       <>
       <ReviewsSection key={1}></ReviewsSection>
       <Recommendations key={2}></Recommendations>
-      <Search key={3}></Search>
+      <Search key={3} main_page={true}></Search>
       </>
     )
   }

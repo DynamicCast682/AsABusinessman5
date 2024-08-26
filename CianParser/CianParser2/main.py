@@ -348,6 +348,12 @@ def get_recommendations():
     RecommendationImages = [x.get('src') for x in RecommendationImages]
     LinkArea = rec.select_one('[data-name="LinkArea"]')
     LinkArea = BeautifulSoup(LinkArea.__str__(), 'lxml')
+    _link = LinkArea.select_one('[data-name="LinkArea"] > a')
+    link = None
+    if _link is not None:
+      _link = _link.get('href')
+      link = base64.b64encode(_link.encode('utf-8')).decode('utf-8').replace('/', '|')
+
     Underground = LinkArea.select_one('[data-name="Underground"]')
     Underground = BeautifulSoup(Underground.__str__(), 'lxml')
     UndergroundIcon = Underground.select_one('[data-name="UndergroundIcon"]')
@@ -374,7 +380,9 @@ def get_recommendations():
       "Price": Price,
       "OtherInfo": OtherInfo,
       "Geo": Geo,
-      "RecommendationImages": RecommendationImages
+      "RecommendationImages": RecommendationImages,
+      "Link": link,
+      "time": timeisoformat(datetime.datetime.now())
     })
   return recommendations
 
@@ -384,10 +392,14 @@ def timecast(time_string: str) -> datetime.datetime:
 
 
 def timeisoformat(this_time: datetime.datetime | str) -> str:
+
   if type(this_time) is datetime.datetime:
-    return this_time.isoformat(sep=' ').split('+')[0]
+    time_string = this_time.isoformat(sep=' ').split('+')[0]
+    time_string = time_string.split('.')[0]
+    return time_string
   return this_time
 
+MONGOREMOTE = True
 
 if ISDOCKER:
   while True:
@@ -397,6 +409,8 @@ if ISDOCKER:
     except:
       print('mongodb error')
       time.sleep(1)
+elif MONGOREMOTE:
+  mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@31.172.64.4:27017/")
 else:
   mongo = pymongo.MongoClient()
 realty_objects_db: Collection = mongo.realty_objects.my_collection
@@ -411,20 +425,20 @@ print("CIAN PARSER")
 
 
 async def recommendations():
-  return
-  while True:
-    print('yes')
-
-    if DEBUG:
-      if not list(recommendations_db.find()):
-        recommendations = get_recommendations()
-        recommendations_db.insert_many(recommendations)
-      return
+  if recommendations_db.find_one() is not None:
+    rec_time = recommendations_db.find_one().get('time', '2021-01-01 00:00:00')
+    rec_time = timecast(rec_time)
+    if (datetime.datetime.now() - rec_time) >= datetime.timedelta(hours=2):
+      recommendations_db.delete_many({})
     else:
-      recommendations = get_recommendations()
-      recommendations_db.insert_many(recommendations)
-      print(recommendations)
-    await asyncio.sleep(60 * 60 * 24)
+      return
+  while True:
+    print('recommendations parse')
+
+    recommendations = get_recommendations()
+    recommendations_db.insert_many(recommendations)
+    print(f'{recommendations=}')
+    await asyncio.sleep(60 * 60 * 2)
 
 
 @app.get('/api/ping')
