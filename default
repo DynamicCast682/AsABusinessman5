@@ -45,12 +45,12 @@ server {
 
         server_name _;
 
-        location ~* \.(js|css)$ {
-            root /var/www/dist/assets;
-            # expires 1y;
-            #log_not_found off;
+        # location ~* \.(js|css)$ {
+        #     root /var/www/dist/assets;
+        #     # expires 1y;
+        #     #log_not_found off;
 
-        }
+        # }
         location / {
               # root /var/www/dist;
               # set $fallback_file /index.html;
