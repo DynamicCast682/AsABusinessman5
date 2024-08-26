@@ -30,7 +30,7 @@ ISDOCKER = os.environ.get('ISDOCKER', False) == '1'
 # parser_ip = 'fastapi_server' if ISDOCKER else 'localhost'
 # parser_port = 50123
 
-parser_way = f'http://localhost:50123'
+parser_way = f'http://0.0.0.0:50123'
 
 
 # while True:
