@@ -1,6 +1,7 @@
 FROM python:3.11.9
 
 #COPY . /app
+COPY requirements.txt /app/requirements.txt
 
 WORKDIR /app
 
