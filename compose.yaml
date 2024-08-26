@@ -31,6 +31,8 @@ services:
     ports:
       - 10000:10000
     # restart: always
+    volumes:
+      - ./FastAPIserver:/app
     environment:
       ISDOCKER: 1
     depends_on:
@@ -41,6 +43,8 @@ services:
     build: ./CianParser/CianParser2
     ports:
       - 50123:50123
+    volumes:
+      - ./CianParser/CianParser2:/app
     # restart: always
     environment:
       ISDOCKER: 1
