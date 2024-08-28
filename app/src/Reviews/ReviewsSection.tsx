@@ -48,7 +48,7 @@ export default class ReviewsSection extends React.Component<any, {
 
     this.posMasspos = this.posMassPosCount();
     this.posMassneg = this.posMassNegCount();
-    this.loadReviews();
+    // this.loadReviews();
   }
   posMassPosCount() {
     let posMass = [];
@@ -83,6 +83,7 @@ export default class ReviewsSection extends React.Component<any, {
 
 
   componentDidMount() {
+    this.loadReviews();
     this.updateWindowDimensions();
     window.addEventListener('resize', this.updateWindowDimensions);
 
@@ -116,7 +117,7 @@ export default class ReviewsSection extends React.Component<any, {
 
   render(): React.ReactNode {
     return (
-      <div className='ReviewsSection'>
+      <div className='ReviewsSection' id="Reviews">
         <div className="toRight" style={{ width: '100%' }}>
           {this.readyToPresent(1).map((item) => item)}
         </div>

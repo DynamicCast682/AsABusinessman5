@@ -10,7 +10,7 @@ import { root_width } from './all_vals';
 import { BrowserRouter, Routes, Route, Link, useParams, useSearchParams } from 'react-router-dom';
 import RealtyDetails from './Search/RealtyDetails/RealtyDetails';
 import Recommendations from './Recommendations/Recommendations';
-import Main from './Main';
+import Main from './MainPage/Main';
 
 
 export default function App() {

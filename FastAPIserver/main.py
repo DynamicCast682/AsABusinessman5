@@ -145,8 +145,10 @@ async def realty_details(id_string: str):
 @app.get("/api/contact_info")
 async def get_phone():
   return {
-    "phone": '+7 (999) 999-99-99',
-    "telegram": 'https://t.me/username'
+    # 89118374319
+    "phone": '+8 (911) 837-43-19',
+    "telegram": 'https://t.me/username',
+    'work_time': '09:00 - 23:00',
   }
 
 

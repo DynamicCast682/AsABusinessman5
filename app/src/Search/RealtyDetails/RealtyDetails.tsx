@@ -90,8 +90,8 @@ class RealtyDetailsInner extends Component<Props, State> {
     }
     return (
       <>
-        <div className='PreCircle'>
-          <div className="loading_circle loading" style={{ display: this.getLoading() ? '' : 'none' }}></div>
+        <div className='PreCircle' style={{ display: this.getLoading() ? '' : 'none' }}>
+          <div className="loading_circle loading"></div>
         </div>
 
         <div className="Details">

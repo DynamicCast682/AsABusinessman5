@@ -2,8 +2,10 @@
 
 git pull origin main
 
+cd app
+npm run build
 
-cp -r ./app/dist /var/www/dist
+cp -r ./dist /var/www/dist
 
 sudo systemctl restart nginx
 

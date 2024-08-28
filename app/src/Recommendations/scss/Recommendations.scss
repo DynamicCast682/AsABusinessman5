@@ -1,13 +1,22 @@
 .RecommendationsPart {
   width: 100%;
+  background-color: #68548048;
   // height: calc(500px * 3 + 50px * 2 + 500px);
   position: relative;
   padding-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
   &>div:nth-child(1) {
     color: #685480;
     font-size: 2.5rem;
     padding-bottom: 40px;
     font-weight: 700;
+    text-align: center;
+    @media screen and (width < 500px) {
+      font-size: 2rem;
+    }
 
   }
 
@@ -51,12 +60,25 @@
   grid-template-rows: repeat(3, 1fr);
   grid-gap: 50px;
   // margin: 20px;
-  width: 1560px;
+  // width: 1600px;
 
   position: relative;
+  @media screen and (width < 1600px) {
+    // display: grid;
+    // grid-template-columns: repeat(3, 33%);
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+  }
+  @media screen and (width < 1200px) {
+    // display: grid;
+    // grid-template-columns: repeat(3, 33%);
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+  }
 
 
   &>.Recommendation {
+    // width: 600px;
     height: 500px;
     display: flex;
     flex-direction: column;

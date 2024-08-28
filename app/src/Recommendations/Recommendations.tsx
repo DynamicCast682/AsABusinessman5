@@ -18,6 +18,7 @@ type Props = any
 type State = {
   recommendations: RecommendationsProps;
   imageBlockWidth: number;
+  rec_limit: number;
 }
 
 class Recommendations extends Component<Props, State> {
@@ -26,6 +27,7 @@ class Recommendations extends Component<Props, State> {
     this.state = {
       recommendations: [],
       imageBlockWidth: 0,
+      rec_limit: 9,
     }
   }
   // when dom is ready
@@ -33,6 +35,8 @@ class Recommendations extends Component<Props, State> {
 
 
   componentDidMount() {
+    this.widthDidUpdate();
+    window.addEventListener('resize', this.widthDidUpdate);
     fetch(`/api/recommendations`).then((res: any) => res.json()).then((data: any) => {
       console.log(data)
       this.setState({
@@ -40,12 +44,33 @@ class Recommendations extends Component<Props, State> {
       })
     })
   }
+  componentWillUnmount(): void {
+    window.removeEventListener('resize', this.widthDidUpdate);
+  }
+  widthDidUpdate = () => {
+    if (window.innerWidth < 1200) {
+      this.setState({
+        rec_limit: 1
+      })
+    } else if (window.innerWidth < 1600) {
+      this.setState({
+        rec_limit: 3
+      })
+
+    } else {
+      this.setState({
+        rec_limit: 9
+      })
+    }
+  }
   componentDidUpdate(prevProps: Readonly<any>, prevState: Readonly<State>, snapshot?: any): void {
     if (this.state.recommendations.length > 0 && this.state.imageBlockWidth === 0) {
       this.setImagesWidth();
     }
+    
 
   }
+  
   setImagesWidth = () => {
     const rec_width = document.querySelector('.Recommendation')?.clientWidth!;
     console.log(rec_width);
@@ -57,14 +82,15 @@ class Recommendations extends Component<Props, State> {
   }
   render() {
     return (
-      <div className="RecommendationsPart">
+      <div className="RecommendationsPart defaultWidth">
         <div>Актуальные преложения</div>
-        <div className="RecommendationBG"></div>
+        {/* <div className="RecommendationBG"></div> */}
         <div className="Recommendations">
           
           {this.state.recommendations.slice(0, 9).map((recommendation, index) => {
+            console.log(index, this.state.rec_limit)
             return (
-              <div key={index} className="Recommendation">
+              <div key={index} className="Recommendation" style={{display: index >= this.state.rec_limit ? 'none' : ''}}>
                 <Link to={`../object/${recommendation.Link}`}/>
                 <div className="Recommendation__RecommendationImages">
                   <span className="before"><ArrowBack></ArrowBack></span>
