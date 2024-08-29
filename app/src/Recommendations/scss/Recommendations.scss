@@ -1,6 +1,9 @@
+@import 'src/index.scss';
+
+
 .RecommendationsPart {
-  width: 100%;
-  background-color: #68548048;
+  // width: 100%;
+  background-color: $defaukt_bgc;
   // height: calc(500px * 3 + 50px * 2 + 500px);
   position: relative;
   padding-bottom: 60px;
@@ -42,37 +45,34 @@
 
   }
 
-  &>.RecommendationBG {
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: -100vw;
-    height: 100%;
-    width: 200vw;
-    background-color: #68548048;
-    // outline: 60px solid #68548048;
-  }
 }
 
 .Recommendations {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
   grid-gap: 50px;
   // margin: 20px;
-  // width: 1600px;
+  width: 100%;
+  max-width: 1600px;
 
   position: relative;
   @media screen and (width < 1600px) {
     // display: grid;
     // grid-template-columns: repeat(3, 33%);
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(1, 1fr);
   }
   @media screen and (width < 1200px) {
     // display: grid;
     // grid-template-columns: repeat(3, 33%);
-    grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+  }
+  @media screen and (width < 900px) {
+    // display: grid;
+    // grid-template-columns: repeat(3, 33%);
+    grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(1, 1fr);
   }
 
@@ -83,7 +83,7 @@
     display: flex;
     flex-direction: column;
     background-color: white;
-    border-radius: 20px;
+    border-radius: 5px;
     overflow: hidden;
     position: relative;
     &>a {
@@ -195,7 +195,8 @@
           height: 100%;
           position: relative;
           overflow: hidden;
-          border-radius: 10px;
+          // border-radius: 10px;
+          border-bottom: 2px solid $bright_purple;
           display: flex;
           justify-content: center;
           align-items: center;

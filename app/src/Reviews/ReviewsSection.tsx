@@ -117,6 +117,10 @@ export default class ReviewsSection extends React.Component<any, {
 
   render(): React.ReactNode {
     return (
+      <>
+      <div className="reviews_h2">
+        <h2>Отзывы</h2>
+      </div>
       <div className='ReviewsSection' id="Reviews">
         <div className="toRight" style={{ width: '100%' }}>
           {this.readyToPresent(1).map((item) => item)}
@@ -125,6 +129,8 @@ export default class ReviewsSection extends React.Component<any, {
           {this.readyToPresent(-1).map((item) => item)}
         </div>
       </div>
+      </>
+      
     )
   }
 }

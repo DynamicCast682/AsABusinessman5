@@ -48,13 +48,17 @@ class Recommendations extends Component<Props, State> {
     window.removeEventListener('resize', this.widthDidUpdate);
   }
   widthDidUpdate = () => {
-    if (window.innerWidth < 1200) {
+    if (window.innerWidth < 900) {
       this.setState({
-        rec_limit: 1
+        rec_limit: 2
+      })
+    } else if (window.innerWidth < 1200) {
+      this.setState({
+        rec_limit: 3
       })
     } else if (window.innerWidth < 1600) {
       this.setState({
-        rec_limit: 3
+        rec_limit: 5
       })
 
     } else {
@@ -73,9 +77,8 @@ class Recommendations extends Component<Props, State> {
   
   setImagesWidth = () => {
     const rec_width = document.querySelector('.Recommendation')?.clientWidth!;
-    console.log(rec_width);
+
     const image_blocks = document.querySelectorAll('.imageBlock');
-    console.log(image_blocks);
     this.setState({
       imageBlockWidth: rec_width
     });
@@ -87,8 +90,7 @@ class Recommendations extends Component<Props, State> {
         {/* <div className="RecommendationBG"></div> */}
         <div className="Recommendations">
           
-          {this.state.recommendations.slice(0, 9).map((recommendation, index) => {
-            console.log(index, this.state.rec_limit)
+          {this.state.recommendations.slice(0, 8).map((recommendation, index) => {
             return (
               <div key={index} className="Recommendation" style={{display: index >= this.state.rec_limit ? 'none' : ''}}>
                 <Link to={`../object/${recommendation.Link}`}/>

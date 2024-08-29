@@ -10,7 +10,8 @@ $white_purple: #7e47bf;
 $transparent_purple: #7f47bf6c;
 $dark-transparent-purple: #522c7e8d;
 $purple: #6f3f9f;
-
+$defaukt_bgc: rgba(127, 71, 191, 0.062745098);
+$bright_purple: #9900ff;
 html {
   box-sizing: border-box;
   // overflow-x: hidden;
@@ -19,6 +20,7 @@ html {
 body {
   // height: 100%;
   // overflow-x: hidden;
+  display: block;
 }
 body, html {
   // min-height: 100vh;

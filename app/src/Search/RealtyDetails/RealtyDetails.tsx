@@ -78,8 +78,6 @@ class RealtyDetailsInner extends Component<Props, State> {
     })
   }
   getLoading = () => {
-    // console.log(!this.state.details.MainNewTitle)
-    // console.log(this.state.Loading)
     return this.state.Loading || !this.state.details.MainNewTitle;
   }
   render() {
@@ -226,8 +224,7 @@ class RealtyDetailsInner extends Component<Props, State> {
     const BlockPosition = i * (BlockWidth + miniImagesGap);
     const MaxImagesWidth = miniImagesLength * BlockWidth + (miniImagesLength - 1) * miniImagesGap;
     const abs_diff = Math.abs(BlockPosition - midlePosition);
-    // console.log(abs_diff)
-    // console.log(this.state.ImagesBarPosition)
+    
     let ImagesBarPosition = this.state.ImagesBarPosition;
     if (BlockPosition > midlePosition) {
       // -
@@ -236,10 +233,8 @@ class RealtyDetailsInner extends Component<Props, State> {
       // +
       ImagesBarPosition = this.state.ImagesBarPosition + abs_diff
     }
-    // MaxImagesWidth - miniImagesWidth
-    console.log(ImagesBarPosition)
     ImagesBarPosition = Math.min(0, Math.max(ImagesBarPosition, -(MaxImagesWidth - miniImagesWidth)));
-    console.log(ImagesBarPosition)
+
 
     this.setState({
       NowImageIndex: i,

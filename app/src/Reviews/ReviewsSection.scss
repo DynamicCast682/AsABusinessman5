@@ -1,15 +1,39 @@
-
 $rm: 20px;
 
 .ReviewsSection {
   position: relative;
   width: auto;
   height: calc(2 * 225px + 10px);
+
+  @media screen and (width < 600px) {
+    height: calc(1 * 225px + 10px);
+
+  }
+
   // margin: 0 $rm 0 $rm;
   // background-color: rebeccapurple;
   overflow: hidden;
 }
+
 $selection_width: 300px;
+
+.reviews_h2 {
+  display: flex;
+  justify-content: center;
+
+  &>h2 {
+    color: #6f3f9f;
+    font-size: 2.0rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+}
+
+.toLeft {
+  @media screen and (width < 600px) {
+    display: none;
+  }
+}
 
 .ReviewsSection::before {
   content: "";
@@ -20,7 +44,7 @@ $selection_width: 300px;
   width: $selection_width;
   z-index: 100;
   pointer-events: none;
-  background: linear-gradient(to left, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%)
+  background: linear-gradient(to left, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%)
 }
 
 .ReviewsSection::after {
@@ -32,6 +56,5 @@ $selection_width: 300px;
   width: $selection_width;
   z-index: 100;
   pointer-events: none;
-  background: linear-gradient(to right, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%)
-  
+  background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%)
 }

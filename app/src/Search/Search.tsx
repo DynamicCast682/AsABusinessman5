@@ -123,8 +123,20 @@ class SearchInner extends React.Component<Props, State> {
   componentDidUpdate(prevProps: Readonly<any>, prevState: Readonly<State>, snapshot?: any): void {
     const real_page = Number(this.props.page);
     
+    const realty_objectsElement = document.querySelector('.realty_objects') as HTMLElement;
+    const searchElement = document.querySelector('.Search') as HTMLElement;
+    const SearchASideElement = document.querySelector('.SearchASide') as HTMLElement;
 
-    
+    let realty_objects_height = realty_objectsElement.clientHeight ? realty_objectsElement.clientHeight : 0;
+    let SearchASideHeight = SearchASideElement.clientHeight ? SearchASideElement.clientHeight : 0;
+    let searchHeight = searchElement.clientHeight ? searchElement.clientHeight : 0;
+
+    if (window.innerWidth < 1265) {
+      searchElement.style.height = `${realty_objects_height}px`;
+    } else {
+      searchElement.style.height = `${Math.max(realty_objects_height, SearchASideHeight)}px`;
+    }
+
     if (this.state.filter_props.Page !== real_page) {
       this.state.filter_props.Page = real_page;
       this.setState({ pageList: this.transformPageList(real_page) })
@@ -163,6 +175,10 @@ class SearchInner extends React.Component<Props, State> {
         })
       }
       
+    } else {
+      this.setState({
+        realty_objects: this.state.realty_objects_loaded
+      })
     }
     // const searchElement = document.querySelector('.Search') as HTMLElement;
 
@@ -208,7 +224,10 @@ class SearchInner extends React.Component<Props, State> {
                 <RealtyBlock key={index} object_props={item} onLoad={this.state.onLoad}></RealtyBlock>
               )
             })}
-            <div className="pageChoose" style={{ opacity: this.state.showChangePager ? 1 : 0 }}>
+            <div className="ContinueSearch" style={{display: this.props.main_page ? '' : 'none'}}>
+
+            </div>
+            <div className="pageChoose" style={{ opacity: this.state.showChangePager ? 1 : 0, display: this.props.main_page ? 'none' : '' }}>
               <div className="pageFrame">
                 {this.state.pageList.map((item: number, i: number) => {
                   return (
