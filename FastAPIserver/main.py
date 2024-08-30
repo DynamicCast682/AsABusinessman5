@@ -33,7 +33,7 @@ ISDOCKER = os.environ.get('ISDOCKER', False) == '1'
 REMOTE_PARSER = True
 
 if ISDOCKER:
-  parser_ip = 'cian_parser'
+  parser_ip = 'cian_parser2'
 elif REMOTE_PARSER:
   parser_ip = '31.172.64.4'
 else:
