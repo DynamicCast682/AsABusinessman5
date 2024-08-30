@@ -1,0 +1,149 @@
+@import '/src/index.scss';
+
+.UndergroundGeoTravelTime {
+  @media screen and (width < 900px) {
+    display: none;
+  }
+}
+.UndergroundGeo {
+  max-height: 50px;
+  @media screen and (width < 630px) {
+    display: none;
+  }
+}
+
+.Services {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: $defaukt_bgc;
+  width: 1600px;
+  
+
+  &>h2 {
+    color: #6f3f9f;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  &>.GridBLock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    // width: 100%;
+    gap: 30px;
+    // column-gap: 30px;
+    justify-content: center;
+    // @media screen and (width >= 1600px) {
+      
+    // }
+
+    @media screen and (width < 1330px) {
+      // grid-template-columns: repeat(1, 1fr);
+      // grid-template-rows: repeat(4, 1fr);
+      // column-gap: 25%;
+      gap: 0px;
+      width: 100vw;
+    }
+    @media screen and (width < 600px) {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 5px;
+      // column-gap: 25%;
+    }
+
+    &>.Service {
+      padding: 70px 32px 68px 32px;
+      box-shadow: 4px 4px rgba(255, 255, 255, 0.24);
+      height: 300px;
+      width: 310px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      display: flex;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.9) 35%, rgba(255, 255, 255, 0) 100%);
+      $def: 1px solid white;
+      border-top: $def;
+      border-left: $def;
+      border-right: $def;
+      border-bottom: 3px solid #9900ff;
+      @media screen and (width < 1330px) {
+        padding: 10px 10px 68px 10px;
+        height: 350px;
+        width: auto;
+      }
+      @media screen and (width < 600px) {
+        width: 100%;
+        height: 400px;
+        border: none;
+      }
+      &:hover {
+        &>img {
+          transform: scale(1.1);
+        }
+      }
+
+      &>.ServiceInfo {
+        width: 100%;
+        height: 80%;
+        // position: relative;
+        // need tradient from bottom to top from white to transparent
+        position: relative;
+        margin-top: auto;
+
+        // z-index: 500;
+        &>.OtherText {
+          // margin-top: 10px;
+          // width: 100%;
+          font-size: 0.8rem;
+          line-height: 15px;
+          text-align: center;
+          top: 55%;
+          left: 0;
+          position: absolute;
+          @media screen and (width < 1330px) {
+            top: 40%;
+          }
+          // padding: 0 32px 0 32px;
+        }
+
+        &>.MainText {
+          display: flex;
+          flex-direction: row;
+          
+          @media screen and (width < 600px) {
+            
+            align-items: center;
+          }
+          &>.Value {
+            font-weight: 700;
+          }
+
+          &>.stick {
+            width: auto;
+            border: 3px solid #9900ff;
+            border-radius: 3px;
+            margin-right: 5px;
+            // height: auto;
+            @media screen and (width < 600px) {
+              height: 72px;
+            }
+          }
+        }
+
+      }
+
+      &>img {
+        transition: 2s transform;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+@import "/src/index.scss";
+
+
+  // & .InnerAdvInfo {
+    
+  // }
+
+// .InnerAdvInfo:nth-child(3) {
+//   // flex-direction: row-reverse !important;
+//   background-color: red;
+// }
+// @media screen and (width < 900px) {
+//   .AdvInfo > .InnerAdvInfo:nth-child(1) {
+//     // flex-direction: row-reverse !important;
+//     background-color: red;
+//   }
+
+// }
+.Advantages {
+  display: flex;
+  background-color: #7f47bf10;
+  // padding-bottom: 50px;
+  justify-content: center;
+  min-height: 400px;
+  height: auto;
+
+  &>.InnerAdvantages {
+    width: 1600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+
+    &>.GridInfoBlock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+      height: auto;
+      min-height: 256px;
+
+      @media screen and (width < 900px) {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 10px;
+        margin-left: 20px;
+        margin-right: 20px;
+
+      }
+
+      &>.AdvInfo {
+
+        // &:nth-child(2n) {
+        //   // flex-direction: row-reverse;
+        //   &>.InnerAdvInfo {
+        //     flex-direction: row-reverse;
+        //     // background-color: red;
+        //   }
+        // }
+        // display: flex;
+        // justify-content: center;
+        background-color: white;
+        border-radius: 20px;
+        padding: 5px;
+        &>.InnerAdvInfo {
+          height: 100%;
+          // height: 72px;
+          display: flex;
+          flex-direction: row;
+          // justify-content: center;
+          align-items: center;
+
+
+          &>.text {
+            font-size: 1.2rem;
+            line-height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            @media screen and (width < 900px) {
+              font-size: .8rem;
+              line-height: 15px;
+
+            }
+          }
+
+          &>img {
+            height: 72px;
+            width: 72px;
+            margin-right: 20px;
+
+            @media screen and (width < 900px) {
+              height: 48px;
+              width: 48px;
+              margin-right: 10px;
+
+            }
+          }
+        }
+      }
+
+    }
+
+    &>h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      // margin-bottom: 2rem;
+      color: $purple;
+
+      @media screen and (width < 900px) {
+        font-size: 2rem;
+
+      }
+    }
+  }
+
+
+}

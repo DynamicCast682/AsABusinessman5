@@ -1,0 +1,125 @@
+@import 'src/index.scss';
+
+// @media screen and (width < 600px) {
+
+//   .FreeMain {
+
+//   }
+
+// }
+
+.FreeConsultation {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  margin-left: 10px;
+  background-color: white;
+  z-index: 500;
+  width: auto !important;
+  // height: auto !important;
+  transition: 1s;
+  border-bottom: 5px solid $bright_purple;
+  background-color: #f5e7ff;
+  border-radius: 5px;
+  padding: 20px;
+  overflow: hidden;
+
+  &>.exit {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  &>.FreeInner {
+    &>.Buttons {
+      display: flex;
+      flex-direction: column;
+
+      &>.SubmitButton {
+        width: 100%;
+
+        // display: flex;
+        // justify-content: center;
+        // align-items: center;
+        &>button {
+          background-color: #685480;
+          width: 100% !important;
+        }
+      }
+
+      &>.Warning {
+        font-size: .8rem;
+        // grid-row: 1 / 2;
+        margin-bottom: 10px;
+
+        @media screen and (width < 600px) {
+          font-size: 0.7rem;
+          text-align: center;
+        }
+      }
+
+      &>.NameTel {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin-bottom: 10px;
+        gap: 20px;
+
+        // padding: 10px;
+        &>div {
+          width: 100%;
+        }
+
+        & input {
+          font-size: 0.8rem;
+          @media screen and (width < 600px) {
+            font-size: 0.7rem;
+            
+          }
+
+          &::placeholder {
+            color: #00000063;
+          }
+        }
+
+        & label {
+          font-size: 0.9rem;
+          font-weight: 700;
+          color: black;
+          margin-bottom: 2px;
+        }
+
+      }
+    }
+
+    &>.Title {
+      display: flex;
+      flex-direction: row;
+      // justify-content: space-between;
+      // padding: 10px;
+      margin-bottom: 5px;
+
+      &>.FreeMain {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: black;
+        margin-left: 10px;
+
+        @media screen and (width < 600px) {
+          font-size: 0.7rem;
+
+        }
+
+
+      }
+
+      &>.BeforeLine {
+        width: 3px;
+        // height: 100%;
+        background-color: $bright_purple;
+      }
+    }
+  }
+
+
+}
