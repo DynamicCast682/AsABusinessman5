@@ -17,6 +17,10 @@ $black_green: rgb(111, 214, 181);
   overflow: hidden;
   @include review_block();
   transition: 0.2s border;
+  @media screen and (width < 600px) {
+    height: 150px;
+    
+  }
 }
 .reviews_block:hover {
   border: 5px solid rgb(96, 52, 148);
@@ -29,6 +33,10 @@ $black_green: rgb(111, 214, 181);
 }
 .review_text {
   margin: 20px;
+  @media screen and (width < 600px) {
+    font-size: 0.8rem;
+    
+  }
 }
 .review_fullname {
   position: absolute;
@@ -45,16 +53,28 @@ $white_gap: 50px;
   position: absolute;
   bottom: $white_gap;
   width: $reviews_block_width;
+  // width: 100%;
   height: 100px;
+  left: 0;
   z-index: 20;
-  background: linear-gradient(to top, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%)
+  background: linear-gradient(to top, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%);
+  @media screen and (width < 600px) {
+    // height: 140px;
+    bottom: 10px;
+    
+  }
 }
 
 .review_white_hover {
   position: absolute;
   bottom: 0px;
   width: 100%;
-  height: $white_gap;
+  height: 50px;
   background: rgba(255,255,255,1);
   z-index: 50;
+  @media screen and (width < 600px) {
+    // $white_gap: 10px;
+    height: 10px;
+    
+  }
 }

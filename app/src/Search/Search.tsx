@@ -9,6 +9,7 @@ import FilterGeo from "./FilterBlocks/FilterGeo";
 import RealtyBlock from "./RealtyBlock";
 import Cookie from 'js-cookie'
 import { Link, useSearchParams } from "react-router-dom";
+import { Settings } from "react-ionicons";
 
 type State = {
   filter_props: RealtyObjectsRequest,
@@ -122,7 +123,7 @@ class SearchInner extends React.Component<Props, State> {
   }
   componentDidUpdate(prevProps: Readonly<any>, prevState: Readonly<State>, snapshot?: any): void {
     const real_page = Number(this.props.page);
-    
+
     const realty_objectsElement = document.querySelector('.realty_objects') as HTMLElement;
     const searchElement = document.querySelector('.Search') as HTMLElement;
     const SearchASideElement = document.querySelector('.SearchASide') as HTMLElement;
@@ -132,7 +133,8 @@ class SearchInner extends React.Component<Props, State> {
     let searchHeight = searchElement.clientHeight ? searchElement.clientHeight : 0;
 
     if (window.innerWidth < 1265) {
-      searchElement.style.height = `${realty_objects_height}px`;
+      // searchElement.style.height = `${realty_objects_height}px`;
+      searchElement.style.height = `auto`;
     } else {
       searchElement.style.height = `${Math.max(realty_objects_height, SearchASideHeight)}px`;
     }
@@ -174,7 +176,7 @@ class SearchInner extends React.Component<Props, State> {
           realty_objects: this.state.realty_objects_loaded.slice(0, 4)
         })
       }
-      
+
     } else {
       this.setState({
         realty_objects: this.state.realty_objects_loaded
@@ -186,12 +188,29 @@ class SearchInner extends React.Component<Props, State> {
     // const realty_objects = document.querySelector('.realty_objects') as HTMLElement;
 
     // if (window.innerWidth < 1265) {
-      
+
     //   searchElement.style.height = `${realty_objects.clientHeight ? realty_objects.clientHeight : 0}px`;
     // } else {
     //   const SearchASideHeight = SearchASide.clientHeight ? SearchASide.clientHeight + 20 : 0;
     //   searchElement.style.height = SearchASide.clientHeight ? Math.max(Number(realty_objects.style.height.replace('px', '')), SearchASideHeight) + 'px' : SearchASideHeight.toString() + 'px';
     // }
+  }
+  SettingsActivate = () => {
+    // display all SearchASide childrens 
+    const SearchASide = document.querySelector('.SearchASide') as HTMLElement;
+    const SettingsElement = document.querySelector('.Settings') as HTMLElement;
+    const ApplyElement = document.querySelector('.Apply') as HTMLElement;
+
+    const children = SearchASide.children;
+    for (let i = 0; i < children.length; ++i) {
+      const child = children[i] as HTMLElement;
+      child.style.display = 'block';
+    }
+    SettingsElement.style.display = 'none';
+    SearchASide.style.flexDirection = 'column-reverse';
+    ApplyElement.style.width = '100%';
+
+
   }
 
   render(): React.ReactNode {
@@ -203,28 +222,36 @@ class SearchInner extends React.Component<Props, State> {
           <div className="StickyASide">
             <div key={0} className="SearchASide">
               <div></div>
-              <button type="button" className="btn btn-light" onClick={this.getRealties}>
+              <button type="button" className="btn btn-light Apply" onClick={this.getRealties}>
 
                 <span>{this.state.onLoad ? '\xa0' : 'Применить'}</span>
                 <div className="load_square" style={{ opacity: this.state.onLoad ? 1 : 0 }}></div>
               </button>
-              <b>Найти</b>
-              <FilterGeo key={0} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></FilterGeo>
-              <b>Тип</b>
-              <BuyRent key={1} filter_props={this.state.filter_props} callback={this.setBuyRent}></BuyRent>
-              <b>Жилая</b>
-              <FilterOfferType key={2} filter_props={this.state.filter_props} callback={this.setFilterOfferType}></FilterOfferType>
+              <button type="button" className="Settings" onClick={this.SettingsActivate}><Settings /></button>
+              <div className="FilterGeoOuter">
+                <b>Найти</b>
+                <FilterGeo key={0} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></FilterGeo>
+              </div>
+              <div className="Outer">
+                <b>Тип</b>
+                <BuyRent key={1} filter_props={this.state.filter_props} callback={this.setBuyRent}></BuyRent>
+              </div>
+              <div className="Outer">
+                <b>Жилая</b>
+                <FilterOfferType key={2} filter_props={this.state.filter_props} callback={this.setFilterOfferType}></FilterOfferType>
+              </div>
+
               <DinamicASidePart key={3} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></DinamicASidePart>
             </div>
           </div>
 
-          <div key={1} className="realty_objects" style={this.props.main_page ? {border: '2px solid white', 'borderRadius': '20px'} : {} }>
+          <div key={1} className="realty_objects">
             {this.state.realty_objects.map((item, index: number) => {
               return (
                 <RealtyBlock key={index} object_props={item} onLoad={this.state.onLoad}></RealtyBlock>
               )
             })}
-            <div className="ContinueSearch" style={{display: this.props.main_page ? '' : 'none'}}>
+            <div className="ContinueSearch" style={{ display: this.props.main_page ? '' : 'none' }}>
 
             </div>
             <div className="pageChoose" style={{ opacity: this.state.showChangePager ? 1 : 0, display: this.props.main_page ? 'none' : '' }}>

@@ -50,11 +50,11 @@ class Recommendations extends Component<Props, State> {
   widthDidUpdate = () => {
     if (window.innerWidth < 900) {
       this.setState({
-        rec_limit: 2
+        rec_limit: 4
       })
     } else if (window.innerWidth < 1200) {
       this.setState({
-        rec_limit: 3
+        rec_limit: 6
       })
     } else if (window.innerWidth < 1600) {
       this.setState({
@@ -71,10 +71,10 @@ class Recommendations extends Component<Props, State> {
     if (this.state.recommendations.length > 0 && this.state.imageBlockWidth === 0) {
       this.setImagesWidth();
     }
-    
+
 
   }
-  
+
   setImagesWidth = () => {
     const rec_width = document.querySelector('.Recommendation')?.clientWidth!;
 
@@ -89,11 +89,11 @@ class Recommendations extends Component<Props, State> {
         <div>Актуальные преложения</div>
         {/* <div className="RecommendationBG"></div> */}
         <div className="Recommendations">
-          
+
           {this.state.recommendations.slice(0, 8).map((recommendation, index) => {
             return (
-              <div key={index} className="Recommendation" style={{display: index >= this.state.rec_limit ? 'none' : ''}}>
-                <Link to={`../object/${recommendation.Link}`}/>
+              <div key={index} className="Recommendation" style={{ display: index >= this.state.rec_limit ? 'none' : '' }}>
+                <Link to={`../object/${recommendation.Link}`} />
                 <div className="Recommendation__RecommendationImages">
                   <span className="before"><ArrowBack></ArrowBack></span>
                   <span className="after"><ArrowForward></ArrowForward></span>
@@ -119,12 +119,15 @@ class Recommendations extends Component<Props, State> {
                   <div className="Underground">
                     <div className="UndergroundIcon"
                       dangerouslySetInnerHTML={{ __html: recommendation.UndergroundIcon }} ></div>
-                    <div className="UndergroundName">
-                      {recommendation.UndergroundName}
+                    <div className="UndergroundInfo">
+                      <div className="UndergroundName">
+                        {recommendation.UndergroundName}
+                      </div>
+                      <div className="UndergroundGeoTravelTime">
+                        {recommendation.GeoTravelTime} мин
+                      </div>
                     </div>
-                    <div className="UndergroundGeoTravelTime">
-                      {recommendation.GeoTravelTime} мин
-                    </div>
+
 
                   </div>
                   <div className="UndergroundGeo">

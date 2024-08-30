@@ -63,7 +63,7 @@ export default class FilterPrice extends Component<Props, State> {
 
   render() {
     return (
-      <>
+      <div className="Outer">
         <b>Цена</b>
         <div className="FilterPrice">
           <div className="mb-3 FilterPriceFromTo">
@@ -82,7 +82,7 @@ export default class FilterPrice extends Component<Props, State> {
               onChange={this.toCallback} />
           </div>
         </div>
-      </>
+      </div>
 
 
     )

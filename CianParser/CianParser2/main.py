@@ -448,7 +448,7 @@ async def ping():
 
 @app.post("/realty_objects")
 async def get_objects(request: fastapi.Request):
-  json_response = await request.json()
+  json_response = request.json()
   print(json_response)
   link = cian_api.get_url_to_pars(json_response)
   print(f'{link=}')
