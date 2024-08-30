@@ -109,7 +109,9 @@ def timeisoformat(this_time: datetime.datetime | str) -> str:
 
 @app.get('/api/visit/main')
 async def visit_main(request: Request):
-  ip = request.client.host
+  ip = request.headers.get("X-Real-IP", None)
+  if ip is None:
+    return
   ip_data = visit_db.find_one({"ip": ip})
   if ip_data is None:
     visit_db.insert_one({
