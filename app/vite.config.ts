@@ -6,6 +6,7 @@ console.log('isDocker', isDocker);
 
 export default defineConfig({
   base: '/',
+  publicDir: 'static',
   server: {
     host: true,
     port: 5173,

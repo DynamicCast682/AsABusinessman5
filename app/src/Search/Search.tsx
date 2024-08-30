@@ -19,6 +19,7 @@ type State = {
   showChangePager: boolean,
   ASideWodth: number, // Add the missing property
   realty_objects_loaded: RealtyObjectsResponse,
+  settings: number
 };
 type Props = any;
 
@@ -46,6 +47,7 @@ class SearchInner extends React.Component<Props, State> {
     super(props);
     this.main_page = props.main_page ? props.main_page : false;
     this.state = {
+      settings: -1,
       pageList: this.transformPageList(1),
       ASideWodth: -1,
       onLoad: false,
@@ -122,6 +124,7 @@ class SearchInner extends React.Component<Props, State> {
     window.removeEventListener('resize', this.widthDidUpdate);
   }
   componentDidUpdate(prevProps: Readonly<any>, prevState: Readonly<State>, snapshot?: any): void {
+
     const real_page = Number(this.props.page);
 
     const realty_objectsElement = document.querySelector('.realty_objects') as HTMLElement;
@@ -166,6 +169,15 @@ class SearchInner extends React.Component<Props, State> {
     }
   }
   widthDidUpdate = () => {
+    if (window.innerWidth < 1235) {
+      if (this.state.settings !== 1) {
+        this.setSettings(0);
+      }
+      
+
+    } else {
+      this.setSettings(1)
+    }
     if (this.props.main_page) {
       if (window.innerWidth < 600) {
         this.setState({
@@ -195,20 +207,37 @@ class SearchInner extends React.Component<Props, State> {
     //   searchElement.style.height = SearchASide.clientHeight ? Math.max(Number(realty_objects.style.height.replace('px', '')), SearchASideHeight) + 'px' : SearchASideHeight.toString() + 'px';
     // }
   }
+  setSettings = (item: number) => {
+    if (this.state.settings === -1) {
+      
+    } else if (this.state.settings === 0) {
+      if (item === 1) {
+        const SearchASide = document.querySelector('.SearchASide') as HTMLElement;
+        const ApplyElement = document.querySelector('.Apply') as HTMLElement;
+
+        SearchASide.style.flexDirection = 'column-reverse';
+        ApplyElement.style.width = '100%';
+        
+      }
+
+    } else if (this.state.settings === 1) {
+
+    }
+    this.setState({
+      settings: item
+    })
+  }
   SettingsActivate = () => {
     // display all SearchASide childrens 
-    const SearchASide = document.querySelector('.SearchASide') as HTMLElement;
-    const SettingsElement = document.querySelector('.Settings') as HTMLElement;
-    const ApplyElement = document.querySelector('.Apply') as HTMLElement;
-
-    const children = SearchASide.children;
-    for (let i = 0; i < children.length; ++i) {
-      const child = children[i] as HTMLElement;
-      child.style.display = 'block';
-    }
-    SettingsElement.style.display = 'none';
-    SearchASide.style.flexDirection = 'column-reverse';
-    ApplyElement.style.width = '100%';
+    console.log('SETTINGS ACTIVATE')
+    this.setSettings(1);
+    // const children = SearchASide.children;
+    // console.log(children)
+    // for (let i = 0; i < children.length; ++i) {
+    //   const child = children[i] as HTMLElement;
+    //   child.style.display = 'block';
+    // }
+    // SettingsElement.style.display = 'none';
 
 
   }
@@ -221,27 +250,29 @@ class SearchInner extends React.Component<Props, State> {
         <div className="Search" id="Search">
           <div className="StickyASide">
             <div key={0} className="SearchASide">
-              <div></div>
+              {/* <div></div> */}
               <button type="button" className="btn btn-light Apply" onClick={this.getRealties}>
 
                 <span>{this.state.onLoad ? '\xa0' : 'Применить'}</span>
                 <div className="load_square" style={{ opacity: this.state.onLoad ? 1 : 0 }}></div>
               </button>
-              <button type="button" className="Settings" onClick={this.SettingsActivate}><Settings /></button>
+              <button type="button" className="Settings" style={this.state.settings === 0 ? {} : { display: 'none' }} onClick={this.SettingsActivate}><Settings /></button>
               <div className="FilterGeoOuter">
                 <b>Найти</b>
                 <FilterGeo key={0} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></FilterGeo>
               </div>
-              <div className="Outer">
+              <div className="Outer" style={this.state.settings === 0 ? { display: 'none' } : {}}>
                 <b>Тип</b>
                 <BuyRent key={1} filter_props={this.state.filter_props} callback={this.setBuyRent}></BuyRent>
               </div>
-              <div className="Outer">
+              <div className="Outer" style={this.state.settings === 0 ? { display: 'none' } : {}}>
                 <b>Жилая</b>
-                <FilterOfferType key={2} filter_props={this.state.filter_props} callback={this.setFilterOfferType}></FilterOfferType>
+                <FilterOfferType key={2} filter_props={this.state.filter_props} callback={this.setFilterOfferType} SettingsActivate={this.SettingsActivate}></FilterOfferType>
+              </div>
+              <div style={this.state.settings === 0 ? { display: 'none' } : {}}>
+                <DinamicASidePart key={3} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></DinamicASidePart>
               </div>
 
-              <DinamicASidePart key={3} filter_props={this.state.filter_props} FilterCallback={(item: any) => this.setState(item)}></DinamicASidePart>
             </div>
           </div>
 
@@ -253,6 +284,11 @@ class SearchInner extends React.Component<Props, State> {
             })}
             <div className="ContinueSearch" style={{ display: this.props.main_page ? '' : 'none' }}>
 
+            </div>
+            <div className="GoSearch" style={this.main_page ? {} : {display: 'none'}}>
+              <Link to="/search?page=1">
+                Перейти к поиску
+              </Link>
             </div>
             <div className="pageChoose" style={{ opacity: this.state.showChangePager ? 1 : 0, display: this.props.main_page ? 'none' : '' }}>
               <div className="pageFrame">
@@ -266,7 +302,7 @@ class SearchInner extends React.Component<Props, State> {
                         onChange={() => null}>
                         {item}
                       </button>
-                      <Link to={`/search?page=${item}`} />
+                      <a href={`/search?page=${item}`} />
                     </div>
 
                   )

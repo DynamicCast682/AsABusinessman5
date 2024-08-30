@@ -5,7 +5,8 @@ import { RealtyObjectsRequest } from '../Types'
 
 type Props = {
   callback: Function,
-  filter_props: RealtyObjectsRequest
+  filter_props: RealtyObjectsRequest,
+  SettingsActivate: Function
 }
 
 type State = any
@@ -107,6 +108,7 @@ export default class FilterOfferType extends Component<Props, State> {
   }
   
   callbackCast = (x: number, y: number) => {
+    
     const li_copy = this.state.li_object;
     for (let i = 0; i < li_copy.length; ++i) {
       for (let j = 0; j < li_copy[i].length; ++j) {

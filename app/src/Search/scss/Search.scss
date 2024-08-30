@@ -11,19 +11,22 @@
   .Apply {
     height: 35.6px;
     width: 30%;
+
     &>span {
       font-size: .8rem;
     }
   }
+
   .FilterGeoOuter {
     width: 100%;
     left: 0;
     height: 35.6px;
+
     &>b {
       display: none;
     }
   }
-  
+
 }
 
 .Search {
@@ -93,7 +96,7 @@
     @media screen and (width < 1265px) {
       position: static;
       margin-left: 0;
-      
+
       flex-direction: row-reverse;
       // justify-content: center;
       align-items: none;
@@ -101,9 +104,10 @@
 
     &>.Apply {
       width: 100%;
+
       @media screen and (width < 1265px) {
         width: 30%;
-        
+
       }
     }
 
@@ -111,7 +115,7 @@
       display: none;
       justify-content: center;
       align-items: center;
-      background-color: #f2f2f2 ;
+      background-color: #f2f2f2;
       border-radius: 5px;
       width: 35.6px;
       height: 35.6px;
@@ -121,20 +125,24 @@
       // outline: none;
       // box-shadow: none;
       border: none;
+
       @media screen and (width < 1265px) {
         display: flex;
-        
+
       }
+
       &:checked {
         border-left-color: red;
       }
     }
+
     & .FilterGeo {
       @media screen and (width < 1265px) {
         width: 100%;
         margin-bottom: 0 !important;
         height: 35.6px !important;
       }
+
       &>input {
         height: 100%;
       }
@@ -142,16 +150,16 @@
 
     // 
     // position: relative;
-    &>:not(.FilterGeoOuter, .Apply, .Settings) {
+    // &>:not(.FilterGeoOuter, .Apply, .Settings) {
 
-      @media screen and (width < 1265px) {
-        display: none;
-        
+    //   @media screen and (width < 1265px) {
+    //     display: none;
 
-      }
-    }
 
-    
+    //   }
+    // }
+
+
 
     &>button {
       width: 100%;
@@ -209,6 +217,23 @@
   }
 }
 
+
+.GoSearch {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+
+  &>a {
+    text-decoration: none;
+    color: black;
+    // background-color: #685480;
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 15px;
+    
+  }
+}
 
 @keyframes load-animation {
 

@@ -27,28 +27,28 @@ export default class DinamicASidePart extends Component<Props, State> {
       case 0:
         return (
           <>
-            <FilterRoomsCount key={1} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterRoomsCount>
-            <FilterPrice key={2} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
+            <FilterRoomsCount key={111} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterRoomsCount>
+            <FilterPrice key={112} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
           </>
         )
       case 1:
         return (
           <>
-            <FilterPrice key={3} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
+            <FilterPrice key={113} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
           </>
         )
       case 2:
         return (
           <>
-            <FilterPrice key={4} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
-            <FilterArea key={5} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterArea>
+            <FilterPrice key={114} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
+            <FilterArea key={115} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterArea>
           </>
         )
       case 3:
         return (
           <>
-            <FilterPrice key={6} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
-            <FilterArea key={7} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterArea>
+            <FilterPrice key={116} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterPrice>
+            <FilterArea key={117} filter_props={this.props.filter_props} FilterCallback={this.props.FilterCallback}></FilterArea>
           </>
         )
     }

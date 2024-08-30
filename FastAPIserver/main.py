@@ -1,7 +1,9 @@
 import datetime
+import json
 import os
 
 import requests
+from fastapi.openapi.models import Response
 from pymongo.collection import Collection
 
 print('FastAPI server started')
@@ -130,6 +132,8 @@ async def free_cons(request: Request):
   # remove all outdated records
   new_cons = []
   for con in FreeConsultation_db.find():
+    if "time" not in con:
+      continue
     if timecast(con['time']) > datetime.datetime.now() - datetime.timedelta(days=7):
       new_cons.append(con)
   FreeConsultation_db.delete_many({})
@@ -207,13 +211,16 @@ async def realty_details(id_string: str):
 
 @app.get("/api/contact_info")
 async def get_phone():
-  # 89118374319
-  return {
-    "email": 'crystal_realty@mail.ru',
-    "phone": '+8 (911) 837-43-19',
-    "telegram": 'https://t.me/username',
-    'work_time': '09:00 - 23:00',
+  # need to say browser that this is need to cache
+  headers = {
+    "Cache-Control": "public, max-age=3600",  # Cache for 1 hour
+    "Expires": (datetime.datetime.utcnow() + datetime.timedelta(hours=1)).strftime("%a, %d %b %Y %H:%M:%S GMT")
   }
+  with open('contact_info.json', 'rb') as file:
+    return json.load(file)
+    # return Response(content=json.dumps(json.load(file)),
+    #                 headers=headers,
+    #                 media_type="application/json")
 
 
 if __name__ == "__main__":
