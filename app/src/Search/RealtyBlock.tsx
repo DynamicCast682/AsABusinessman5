@@ -42,7 +42,7 @@ export default class RealtyBlock extends Component<Props, State> {
             <span>{this.props.object_props.Description}</span>
           </div>
         </div>
-        <Link to={`/object/${this.props.object_props.KeyWay}`}></Link>
+        <Link to={`/object/${this.props.object_props.KeyWay}`} onChange={() => window.scroll(0, 0)} ></Link>
       </div>
 
     )

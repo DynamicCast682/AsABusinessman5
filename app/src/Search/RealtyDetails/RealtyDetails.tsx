@@ -46,7 +46,7 @@ class RealtyDetailsInner extends Component<Props, State> {
     }
   }
   componentDidMount(): void {
-    window.scrollTo(0, 0);
+    // window.scrollTo(0, 0);
     // fetch phone number
     fetch(`/api/contact_info`).then((res: any) => res.json()).then((data: any) => {
       console.log(data)
@@ -56,6 +56,8 @@ class RealtyDetailsInner extends Component<Props, State> {
 
       })
     })
+    const DetailsElement = document.getElementById('header') as HTMLElement;
+    DetailsElement.scrollIntoView({ behavior: 'smooth' });
 
     this.getDetails();
   }
@@ -93,9 +95,9 @@ class RealtyDetailsInner extends Component<Props, State> {
           <div className="loading_circle loading"></div>
         </div>
 
-        <div className="Details">
-          
-          <div className="MainFrame" style={{ display: this.getLoading() ? 'none' : '' }}>
+        <div className="Details" id="Details">
+
+          <div id="MainFrame" className="MainFrame" style={{ display: this.getLoading() ? 'none' : '' }}>
             <div className="MainNewTitle">{this.state.details.MainNewTitle}</div>
             <div className="Undergrounds">
               {this.state.details.UndergroundList.map((item: any, i: number) => {
