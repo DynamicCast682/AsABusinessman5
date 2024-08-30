@@ -163,6 +163,7 @@ async def recommendations():
 async def realty_objects_ask(json_request):
   async with httpx.AsyncClient() as client:
     post_response = await client.post(f"{parser_way}/realty_objects", json=json_request)
+    # print(post_response.text)
     return post_response.json()
 
 
@@ -195,11 +196,11 @@ async def realty_details(id_string: str):
     return {}
   details = realty_details_db.find_one({"link": real_link})
   if details is None:
-    return await realty_details_ask(real_link)
+    return await realty_details_ask(id_string)
 
   elif ("time" not in details) or (datetime.datetime.now() - timecast(details["time"])) > datetime.timedelta(days=1):
     realty_details_db.delete_one({"_id": details["_id"]})
-    return await realty_details_ask(real_link)
+    return await realty_details_ask(id_string)
   print('cache')
   return details["details"]
 

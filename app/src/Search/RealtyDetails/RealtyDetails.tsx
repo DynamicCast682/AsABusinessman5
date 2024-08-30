@@ -1,6 +1,7 @@
 import React, { Component } from 'react'
 import { useParams } from 'react-router-dom'
 import './scss/RealtyDetails.scss'
+import DetailsASide from './DetailsASide'
 
 type Props = {
   KeyWay: string | undefined
@@ -93,7 +94,7 @@ class RealtyDetailsInner extends Component<Props, State> {
         </div>
 
         <div className="Details">
-
+          
           <div className="MainFrame" style={{ display: this.getLoading() ? 'none' : '' }}>
             <div className="MainNewTitle">{this.state.details.MainNewTitle}</div>
             <div className="Undergrounds">
@@ -102,8 +103,11 @@ class RealtyDetailsInner extends Component<Props, State> {
                   <div key={i} className="Underground">
                     <div className="UndergroundIcon"
                       dangerouslySetInnerHTML={{ __html: item.svg }}></div>
-                    <div className="UndergroundName">{item.name}</div>
-                    <div className="UndergroundTime">{item.minutes}</div>
+                    <div className="UndergroundInfo">
+                      <div className="UndergroundName">{item.name}</div>
+                      <div className="UndergroundTime">{item.minutes}</div>
+                    </div>
+
                   </div>
                 )
               })}
@@ -141,8 +145,9 @@ class RealtyDetailsInner extends Component<Props, State> {
 
               </div>
             </div>
+            <DetailsASide type="inline" parent_state={this.state} getLoading={this.getLoading} key={33}></DetailsASide>
 
-            <h2 style={{ fontWeight: 700, fontSize: '1.7rem', marginTop: '40px' }}>{this.state.details.ObjectSummaryTitle}</h2>
+            <h2 className='DetTitle' style={{ fontWeight: 700, fontSize: '1.7rem', marginTop: '40px' }}>{this.state.details.ObjectSummaryTitle}</h2>
 
             <div className="ObjectFactoids">
               {this.state.details.ObjectFactoids.map((item: any, i: number) => {
@@ -183,31 +188,8 @@ class RealtyDetailsInner extends Component<Props, State> {
 
 
           </div>
-          <div className="StickyASide" style={{ display: this.getLoading() ? 'none' : '' }}>
-            <div className="ASideInfo">
-              <div className="Price">
-                {this.state.details.PriceInfo}
-              </div>
-              <ul className="OfferFactItem">
-                {this.state.details.OfferFactItem.map((item: any, i: number) => {
-                  return (
-                    <li key={i}>
-                      <div className="key">{item.key}</div>
-                      <div className="value">{item.value}</div>
-                    </li>
-                  )
-                })}
-              </ul>
-              <div className="Call">
-                <button onClick={this.showPhone} type="button" className="btn btn-primary CallButton">Показать телефон</button>
-                <div className="copyedMessage">Скопированно</div>
-              </div>
-              <a className="Write" href={this.state.telegram}>
-                <button type="button" className="btn btn-primary WriteButton">Написать</button>
-              </a>
+          <DetailsASide type="aside" parent_state={this.state} getLoading={this.getLoading} key={22}></DetailsASide>
 
-            </div>
-          </div>
         </div>
       </>
 
@@ -224,7 +206,7 @@ class RealtyDetailsInner extends Component<Props, State> {
     const BlockPosition = i * (BlockWidth + miniImagesGap);
     const MaxImagesWidth = miniImagesLength * BlockWidth + (miniImagesLength - 1) * miniImagesGap;
     const abs_diff = Math.abs(BlockPosition - midlePosition);
-    
+
     let ImagesBarPosition = this.state.ImagesBarPosition;
     if (BlockPosition > midlePosition) {
       // -
@@ -243,28 +225,5 @@ class RealtyDetailsInner extends Component<Props, State> {
       ImagesBarPosition: ImagesBarPosition,
     })
   }
-  showPhone = (event: any) => {
-    // Need change text to phone number
-    event.target.innerText = this.state.phone;
-    // Expand height of button to 2x
-    event.target.style.height = '60px';
-    // change background color to transparent
-    // phone color black
-    event.target.style.backgroundColor = 'transparent';
-    event.target.style.color = 'black';
-    // add purple border
-    event.target.style.border = '2px solid purple';
-    // copy to clipboard
-    navigator.clipboard.writeText(this.state.phone);
 
-    // className="copyedMessage" show and after 2 seconds hide with perfect animation
-    const copyedMessage = document.querySelector('.copyedMessage') as HTMLElement;
-    copyedMessage.style.opacity = '1';
-    setTimeout(() => {
-      copyedMessage.style.opacity = '0';
-    }, 1000)
-
-
-
-  }
 }

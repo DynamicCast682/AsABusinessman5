@@ -43,6 +43,10 @@ $square-size: 64px;
   // justify-content: space-between;
   align-items: center;
   margin-bottom: 6px;
+  @media screen and (width < 900px) {
+    justify-content: center;
+    
+  }
 
   &>.Underground {
     margin-right: 20px;
@@ -50,11 +54,25 @@ $square-size: 64px;
     align-items: center;
     flex-direction: row;
     gap: 2px;
-
-    &>.UndergroundTime {
-      margin-left: 10px;
-      opacity: 0.5;
+    &>.UndergroundInfo {
+      display: flex;
+      flex-direction: row;
+      @media screen and (width < 900px) {
+        flex-direction: column;
+        
+      }
+      &>.UndergroundTime {
+        margin-left: 10px;
+        opacity: 0.5;
+        @media screen and (width < 900px) {
+          margin-left: 0;
+          
+          
+        }
+      }
     }
+
+    
 
     &>.UndergroundIcon {
       height: 100%;
@@ -107,12 +125,28 @@ $square-size: 64px;
   }
 }
 
+.DetTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  @media screen and (width < 900px) {
+    text-align: center;
+    font-size: 1.2rem;
+    
+  }
+}
 
 .Description {
   margin-top: 40px;
   font-weight: 400;
   font-size: 1.08rem;
   white-space: pre-wrap;
+  @media screen and (width < 900px) {
+    padding: 0 20px 0 20px;
+    font-size: .8rem;
+    
+  }
 }
 
 .ObjectFactoids {
@@ -123,6 +157,11 @@ $square-size: 64px;
   justify-content: space-around;
   align-items: center;
   position: relative;
+  @media screen and (width < 900px) {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 20px 0 20px;
+    // grid-template-rows: repeat(3, 1fr);
+  }
 
   &>.ObjectFactoidsItem {
     display: flex;
@@ -160,6 +199,7 @@ $square-size: 64px;
 
 .Details {
   margin-top: 50px;
+
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -167,9 +207,18 @@ $square-size: 64px;
   margin-left: 3.5%;
   margin-right: 3.5%;
   position: relative;
+  overflow: auto;
+  
+  @media screen and (width < 1600px) {
+    width: 100vw !important;
+    
+  }
 
   &>.MainFrame {
     width: 60%;
+    @media screen and (width < 900px) {
+      width: 100%;
+    }
 
     // background-color: white;
     // padding-left: 3%;
@@ -179,10 +228,19 @@ $square-size: 64px;
       font-weight: 700;
       white-space: pre-wrap;
       margin-bottom: 20px;
+      @media screen and (width < 900px) {
+        font-size: 1.5rem;
+        line-height: 28px;
+        text-align: center;
+        
+      }
     }
 
     &>.AddressContainer {
       font-size: 0.9rem;
+      @media screen and (width < 900px) {
+        text-align: center;
+      }
     }
 
     &>.OfferGallery {
@@ -291,124 +349,166 @@ $square-size: 64px;
     }
   }
 
-  &>.StickyASide {
-    width: 28%;
-    height: 100%;
+  
+}
+
+.StickyASide {
+  width: 28%;
+  height: 100%;
+  // top: 0;
+  
+  // position: absolute;
+  // position: relative;
+  // overflow-x: hidden;
+  // display: inline;
+  // margin: 0;
+  @media screen and (width < 900px) {
+    // position: fixed;
+    height: auto;
+    z-index: 1000;
+    // bottom: 0;
+    // background-color:rgb(226, 200, 255);;
+    width: 100%;
+    padding: 0 20px 20px 20px;
+  }
+
+  &>.ASideInfo {
+    width: 100%;
+    // height: 
+    // top: 0;
+    // position: sticky;
+    // margin: 0;
+    // display: inline;
+    overflow: hidden;
+    // overflow-x: hidden;
     top: 0;
-    position: sticky;
+    background-color: white;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+    @media screen and (width < 900px) {
+      padding: 2px;        
+      background-color: transparent;
+      box-shadow: none;
+    }
 
-    &>.ASideInfo {
-      width: 100%;
-      height: 100%;
-      // position: sticky;
-      overflow: hidden;
-      top: 0;
-      background-color: white;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+    &>.Write {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
 
-      &>.Write {
-        font-size: 1.2rem;
+      &>.WriteButton {
+        width: 100%;
+        height: 40px;
+        background-color: $transparent_purple;
+        color: white;
+        font-size: 1rem;
         font-weight: 700;
-        margin-bottom: 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s background-color;
+        @media screen and (width < 900px) {
+          font-size: .8rem;
+          
+        }
 
-        &>.WriteButton {
-          width: 100%;
-          height: 40px;
-          background-color: $transparent_purple;
-          color: white;
-          font-size: 1rem;
-          font-weight: 700;
-          border: none;
-          border-radius: 5px;
-          cursor: pointer;
-          transition: 0.3s background-color;
-
-          &:hover {
-            background-color: $dark-transparent-purple;
-          }
+        &:hover {
+          background-color: $dark-transparent-purple;
         }
       }
+    }
 
-      &>.Call {
+    &>.Call {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+
+      // need to show when the button was clicked
+      &>.copyedMessage {
+        pointer-events: none;
+        // user-select: none;
+        opacity: 0;
+        position: absolute;
+        font-size: 0.8rem;
+        background-color: $white_purple;
+        color: white;
+        // place to center
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        // perfect border
+        padding: 5px;
+        border-radius: 5px;
+        // animation
+        // animation-name: fade-out;
+        // animation-duration: 2s;
+        // animation-timing-function: ease-in-out;
+        // animation-fill-mode: forwards;
+        transition: 0.5s opacity;
+
+
+
+      }
+
+      &>.CallButton {
         width: 100%;
+        height: 40px;
+        background-color: $white_purple;
+        color: white;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s background-color;
+        @media screen and (width < 900px) {
+          font-size: .8rem;
+          
+        }
+
+        &:hover {
+          background-color: $purple;
+        }
+      }
+    }
+
+    &>.OfferFactItem {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3px;
+
+      &>li {
+        font-size: 0.9rem;
         display: flex;
         flex-direction: row;
-        justify-content: space-between;
         align-items: center;
-        margin-bottom: 20px;
-        position: relative;
-
-        // need to show when the button was clicked
-        &>.copyedMessage {
-          pointer-events: none;
-          // user-select: none;
-          opacity: 0;
-          position: absolute;
-          font-size: 0.8rem;
-          background-color: $white_purple;
-          color: white;
-          // place to center
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          // perfect border
-          padding: 5px;
-          border-radius: 5px;
-          // animation
-          // animation-name: fade-out;
-          // animation-duration: 2s;
-          // animation-timing-function: ease-in-out;
-          // animation-fill-mode: forwards;
-          transition: 0.5s opacity;
-
-
-
-        }
-
-        &>.CallButton {
-          width: 100%;
-          height: 40px;
-          background-color: $white_purple;
-          color: white;
-          font-size: 1rem;
-          font-weight: 700;
-          border: none;
-          border-radius: 5px;
-          cursor: pointer;
-          transition: 0.3s background-color;
-
-          &:hover {
-            background-color: $purple;
+        justify-content: space-between;
+        // margin-bottom: 10px;
+        &>* {
+          @media screen and (width < 900px) {
+            font-size: 0.6rem;
+            
+          }
+          @media screen and (width < 1600px) and (width > 900px) {
+            font-size: 0.8rem;
+            
           }
         }
       }
+    }
 
-      &>.OfferFactItem {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 3px;
-
-        &>li {
-          font-size: 0.9rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          justify-content: space-between;
-          // margin-bottom: 10px;
-        }
-      }
-
-      &>.Price {
-        font-weight: 700;
-        font-size: 2rem;
-        width: 100%;
-      }
+    &>.Price {
+      font-weight: 700;
+      font-size: 2rem;
+      width: 100%;
     }
   }
 }
-
 .testq {
   transform: translateX(200px);
   transition: 1s transform;
