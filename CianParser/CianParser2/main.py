@@ -307,7 +307,7 @@ def realty_details(link: str) -> dict | None:
 
           title = li.select_one(f'thead h2')
           if title is None:
-            title_divs = li.select(f'[data-name="OfferSummaryInfoGroup"] > div')
+            title_divs = li.select(f'[data-name="OfferSummaryInfoGroup"] > div:nth-child(1) > *')
             # print(f'{title_divs=}')
             # print(title_divs[0].text)
             if title_divs:
