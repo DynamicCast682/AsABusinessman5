@@ -91,6 +91,10 @@ $square-size: 64px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 40px;
+  @media screen and (width < 600px) {
+    grid-template-columns: 1fr;
+    padding: 0 20px 20px 20px;
+  }
 
 
   // grid-auto-columns: 3;
@@ -100,6 +104,9 @@ $square-size: 64px;
       font-weight: 700;
       margin-top: 40px;
       margin-bottom: 40px;
+      @media screen and (width < 900px) {
+        font-size: 1.3rem;
+      }
     }
 
     &>.Item {
@@ -113,6 +120,12 @@ $square-size: 64px;
       height: 50px;
 
       // border: 2px solid red;
+      
+      &>* {
+        @media screen and (width < 900px) {
+          font-size: 0.8rem !important;
+        }
+      }
       &>.Key {
         font-size: 16px;
       }
