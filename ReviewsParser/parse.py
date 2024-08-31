@@ -67,13 +67,25 @@ def _parse():
     number += 1
 
 @activate
-def _change_watch_bool2int():
+def _change_watch_bool2int_remote():
   input('WARNING')
   l = list(remote_reviews_db.find())
   for item in l:
     item['watched'] = int(item['watched'])
   remote_reviews_db.delete_many({})
   remote_reviews_db.insert_many(l)
+  print('done')
+
+@activate
+def _change_watch_bool2int_local():
+  input('WARNING')
+  local_mongo = pymongo.MongoClient()
+  local_reviews_db = local_mongo.reviews.my_collection
+  l = list(local_reviews_db.find())
+  for item in l:
+    item['watched'] = int(item['watched'])
+  local_reviews_db.delete_many({})
+  local_reviews_db.insert_many(l)
   print('done')
 
 @activate
@@ -86,8 +98,10 @@ def _push_remote():
   print('pushed')
 @activate
 def watch():
+  local_mongo = pymongo.MongoClient()
+  local_reviews_db = local_mongo.reviews.my_collection
   while True:
-    reviews: list = list(remote_reviews_db.find({'watched': 0, 'approved': False}))
+    reviews: list = list(local_reviews_db.find({'watched': 0, 'approved': False}))
 
 
     if not reviews:
@@ -101,18 +115,18 @@ def watch():
     review_print.pop('_id')
     # review_print["Text"] = review_print["Text"].encode('utf-8').decode('utf-8')
     os.system('cls')
-    print(f'{list(remote_reviews_db.find({"approved": True})).__len__()}/{reviews.__len__()}')
+    print(f'{list(local_reviews_db.find({"approved": True})).__len__()}/{reviews.__len__()}')
     print('-------------------------------------------')
     print(json.dumps(review_print, indent=4, ensure_ascii=False))
 
     string = input('[y/n]: ')
     if string == 'y':
-      remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'approved': True}})
+      local_reviews_db.update_one({'_id': review['_id']}, {'$set': {'approved': True}})
     elif string == 'n':
-      remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'approved': False}})
+      local_reviews_db.update_one({'_id': review['_id']}, {'$set': {'approved': False}})
     else:
       continue
-    remote_reviews_db.update_one({'_id': review['_id']}, {'$set': {'watched': 2}})
+    local_reviews_db.update_one({'_id': review['_id']}, {'$set': {'watched': 2}})
 
 
 

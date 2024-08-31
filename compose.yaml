@@ -24,13 +24,13 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: user
       MONGO_INITDB_ROOT_PASSWORD: mongodb_pass
-    # restart: always
+    restart: always
 
   fastapi_server:
     build: ./FastAPIserver
     ports:
       - 10000:10000
-    # restart: always
+    restart: always
     volumes:
       - ./FastAPIserver:/app
     environment:
@@ -45,7 +45,7 @@ services:
       - 50123:50123
     volumes:
       - ./CianParser/CianParser2:/app
-    # restart: always
+    restart: always
     environment:
       ISDOCKER: 1
     depends_on:

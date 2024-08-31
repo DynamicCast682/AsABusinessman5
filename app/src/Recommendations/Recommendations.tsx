@@ -95,8 +95,9 @@ class Recommendations extends Component<Props, State> {
               <div key={index} className="Recommendation" style={{ display: index >= this.state.rec_limit ? 'none' : '' }}>
                 <Link to={`../object/${recommendation.Link}`} ></Link>
                 <div className="Recommendation__RecommendationImages">
-                  <span className="before"><ArrowBack></ArrowBack></span>
-                  <span className="after"><ArrowForward></ArrowForward></span>
+                  
+                  {/* <span className="before"><ArrowBack></ArrowBack></span>
+                  <span className="after"><ArrowForward></ArrowForward></span> */}
                   <div className="Slider">
                     {recommendation.RecommendationImages.map((image, index) => {
                       return (

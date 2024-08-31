@@ -74,6 +74,7 @@ if ISDOCKER:
       print('mongodb error')
       time.sleep(1)
 elif MONGOREMOTE:
+  print('MONGOREMOTE')
   mongo = pymongo.MongoClient(f"mongodb://user:mongodb_pass@31.172.64.4:27017/")
 
 else:

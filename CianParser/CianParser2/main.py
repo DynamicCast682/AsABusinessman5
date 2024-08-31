@@ -299,20 +299,27 @@ def realty_details(link: str) -> dict | None:
         selector = soup.select(f'[data-name="OfferSummaryInfoLayout"] > [data-name="OfferSummaryInfoGroup"]')
         data[name_mark] = []
         for li in selector:
+          li = BeautifulSoup(li.__str__(), 'lxml')
           next_block = {
             "title": None,
             "containers": []
           }
 
           title = li.select_one(f'thead h2')
+          if title is None:
+            title_divs = li.select(f'[data-name="OfferSummaryInfoGroup"] > div')
+            # print(f'{title_divs=}')
+            # print(title_divs[0].text)
+            if title_divs:
+              title = title_divs[0]
           if title is not None:
             title = title.text
           next_block["title"] = title
 
-          params = li.select(f'tbody > tr')
+          params = li.select(f'[data-name="OfferSummaryInfoItem"]')
           storage = []
           for lili in params:
-            key_value = lili.select(f'td')
+            key_value = lili.select(f'p')
             key = None
             value = None
             if key_value[0] is not None:
