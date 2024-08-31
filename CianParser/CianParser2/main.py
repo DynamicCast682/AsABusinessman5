@@ -496,7 +496,8 @@ async def get_realty_details(base64_link: str):
   realty_details_db.insert_one({
     "link": link,
     "base64_link": base64_link,
-    "details": details
+    "details": details,
+    "time": timeisoformat(datetime.datetime.now())
   })
   return details
 
